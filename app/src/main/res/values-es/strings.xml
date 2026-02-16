@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE resources [
-<!ENTITY appName "Linphone">
+<!ENTITY appName "Gastecom">
 ]>
 <resources>
     <string name="sip_address">Dirección SIP</string>
@@ -306,4 +306,26 @@
     <string name="menu_reply_to_chat_message">Responder</string>
     <string name="generic_address_picker_conversations_list_title">Conversaciones</string>
     <string name="generic_address_picker_contacts_list_title">Contactos</string>
+<string name="call_action_start_new_call">Nueva llamada</string>
+<string name="call_action_go_to_calls_list">Lista de llamadas</string>
+<string name="call_action_show_dialer">Teclado</string>
+<string name="call_action_show_messages">Mensajes</string>
+<string name="call_action_pause_call">Pausar</string>
+<string name="call_action_resume_call">Reanudar</string>
+<string name="call_action_record_call">Grabar</string>
+<string name="call_action_transfer">Transferir</string>
+<string name="call_action_hang_up">Colgar</string>
+<string name="call_action_decline">Rechazar</string>
+<string name="call_action_answer">Contestar</string>
+<string name="call_action_change_layout">Diseño</string>
+<string name="call_not_encrypted">La llamada no está cifrada</string>
+<string name="call_outgoing">Llamada saliente</string>
+<string name="call_audio_incoming">Llamada entrante</string>
+<string name="call_video_incoming">Videollamada entrante</string>
+<string name="call_locally_ended">Has finalizado la llamada</string>
+<string name="call_remotely_ended">El interlocutor ha finalizado la llamada</string>
+<string name="calls_list_title">Lista de llamadas</string>
+<string name="call_is_being_recorded">La llamada está siendo grabada</string>
+<string name="recordings_title">Grabaciones</string>
+<string name="search">Buscar</string>
 </resources>

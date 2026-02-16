@@ -129,16 +129,13 @@ open class AccountLoginViewModel
 
     init {
         coreContext.postOnCoreThread { core ->
-            // Prevent user from leaving assistant if no account was configured yet
             showBackButton.postValue(core.accountList.isNotEmpty())
-            hideCreateAccount.postValue(corePreferences.hideAssistantCreateAccount)
-            hideScanQrCode.postValue(corePreferences.hideAssistantScanQrCode)
-            hideThirdPartyAccount.postValue(corePreferences.hideAssistantThirdPartySipAccount)
-            conditionsAndPrivacyPolicyAccepted = corePreferences.conditionsAndPrivacyPolicyAccepted
+            hideCreateAccount.postValue(true)
+            hideScanQrCode.postValue(true)
+            hideThirdPartyAccount.postValue(false)
+            conditionsAndPrivacyPolicyAccepted = true
 
-            if (corePreferences.assistantDirectlyGoToThirdPartySipAccountLogin) {
-                skipLandingToThirdPartySipAccountEvent.postValue(Event(true))
-            }
+            skipLandingToThirdPartySipAccountEvent.postValue(Event(true))
         }
 
         showPassword.value = false
