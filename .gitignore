@@ -11,4 +11,9 @@ app/debug/
 app/release/
 .idea/
 app/bc-android.keystore
+*.jks
+*.keystore
+keystore.properties
 .kotlin/
+
+app/google-services.json
