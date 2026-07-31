@@ -1,5 +1,5 @@
 [versions]
-agp = "9.0.0"
+agp = "9.0.1"
 kotlin = "2.3.0"
 gmsGoogleServices = "4.4.4"
 firebaseCrashlytics = "3.0.6"
@@ -31,7 +31,7 @@ coil = "3.3.0"
 dotsIndicator = "5.1.0"
 photoview = "2.3.0"
 openidAppauth = "0.11.1"
-linphone = "5.5.+"
+linphone = "5.5.6"
 
 [libraries]
 androidx-annotations = { group = "androidx.annotation", name = "annotation", version.ref = "annotations" }

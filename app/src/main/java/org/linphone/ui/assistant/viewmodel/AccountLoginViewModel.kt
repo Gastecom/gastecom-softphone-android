@@ -131,11 +131,9 @@ open class AccountLoginViewModel
         coreContext.postOnCoreThread { core ->
             showBackButton.postValue(core.accountList.isNotEmpty())
             hideCreateAccount.postValue(true)
-            hideScanQrCode.postValue(true)
+            hideScanQrCode.postValue(false)
             hideThirdPartyAccount.postValue(false)
             conditionsAndPrivacyPolicyAccepted = true
-
-            skipLandingToThirdPartySipAccountEvent.postValue(Event(true))
         }
 
         showPassword.value = false

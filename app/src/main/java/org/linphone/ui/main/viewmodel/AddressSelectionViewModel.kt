@@ -22,6 +22,10 @@ package org.linphone.ui.main.viewmodel
 import androidx.annotation.UiThread
 import androidx.annotation.WorkerThread
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import java.text.Collator
 import java.util.Locale
 import org.linphone.LinphoneApplication.Companion.coreContext
@@ -78,10 +82,13 @@ abstract class AddressSelectionViewModel
         MutableLiveData<Event<Boolean>>()
     }
 
-    protected var magicSearchSourceFlags = MagicSearch.Source.All.toInt()
+    protected var magicSearchSourceFlags = MagicSearch.Source.Friends.toInt() or
+        MagicSearch.Source.FavoriteFriends.toInt() or
+        MagicSearch.Source.CallLogs.toInt()
 
     protected var skipConversation: Boolean = true
 
+    private var searchJob: Job? = null
     private var currentFilter = ""
     private var previousFilter = "NotSet"
 
@@ -269,11 +276,12 @@ abstract class AddressSelectionViewModel
 
     @UiThread
     fun applyFilter(filter: String) {
-        coreContext.postOnCoreThread {
-            applyFilter(
-                filter,
-                magicSearchSourceFlags
-            )
+        searchJob?.cancel()
+        searchJob = viewModelScope.launch {
+            delay(100)
+            coreContext.postOnCoreThread {
+                applyFilter(filter, magicSearchSourceFlags)
+            }
         }
     }
 

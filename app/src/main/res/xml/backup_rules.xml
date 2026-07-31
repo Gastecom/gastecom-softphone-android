@@ -11,4 +11,9 @@
    <exclude domain="sharedpref" path="device.xml"/>
     -->
     <exclude domain="sharedpref" path="encrypted.pref"/>
+    <!-- Keep in sync with data_extraction_rules.xml: SIP credentials are stored in clear
+         text in .linphonerc, they must never end up in a Google auto backup -->
+    <exclude domain="file" path=".linphonerc"/>
+    <exclude domain="file" path="linphonerc"/>
+    <exclude domain="file" path="auth_state.json"/>
 </full-backup-content>

@@ -18,7 +18,8 @@ auto_net_state_mon=1
 auto_answer_replacing_calls=1
 ping_with_options=0
 use_cpim=1
-zrtp_key_agreements_suites=MS_ZRTP_KEY_AGREEMENT_K255_MLK512,MS_ZRTP_KEY_AGREEMENT_K255_KYB512
+media_encryption=srtp
+zrtp_key_agreements_suites=MS_ZRTP_KEY_AGREEMENT_X255,MS_ZRTP_KEY_AGREEMENT_DH3K,MS_ZRTP_KEY_AGREEMENT_K255_MLK512,MS_ZRTP_KEY_AGREEMENT_K255_KYB512
 chat_messages_aggregation_delay=1000
 chat_messages_aggregation=1
 update_presence_model_timestamp_before_publish_expires_refresh=1
@@ -36,6 +37,11 @@ android_monitor_audio_devices=0
 displaytype=MSAndroidTextureDisplay
 auto_resize_preview_to_keep_ratio=1
 max_conference_size=vga
+capture=1
+display=1
+automatically_initiate=1
+automatically_accept=1
+automatically_accept_direction=3
 
 [misc]
 enable_basic_to_client_group_chat_room_migration=0
@@ -48,6 +54,7 @@ store_friends=0
 record_aware=1
 read_and_agree_terms_and_privacy=1
 first_6.0_launch=0
+push_notification_domains=sbcsoftphone.gastecom.es
 
 [account_creator]
 url=https://subscribe.linphone.org/api/
@@ -64,6 +71,6 @@ assistant_hide_third_party_account=0
 assistant_third_party_sip_account_domain=
 assistant_third_party_sip_account_transport=udp
 assistant_hide_create_account=1
-assistant_disable_qr_code=1
+assistant_disable_qr_code=0
 
 ## End of factory rc

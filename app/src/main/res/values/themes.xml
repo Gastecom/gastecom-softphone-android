@@ -13,6 +13,8 @@
         <item name="android:windowActivityTransitions">true</item>
         <item name="android:windowBackground">@color/bc_white</item>
         <item name="android:statusBarColor">?attr/color_main1_500</item>
+        <!-- Gastecom brand color — used by Android 12+ for notification icon circle background -->
+        <item name="colorPrimary">@color/orange_main_500</item>
 
         <item name="color_main1_100">@color/orange_main_100</item>
         <item name="color_main1_100_alpha_50">@color/orange_main_100_alpha_50</item>

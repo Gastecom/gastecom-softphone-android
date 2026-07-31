@@ -58,9 +58,9 @@
     <string name="notification_keep_app_alive_message">Clic para abrir</string>
     <string name="welcome_page_title">Bienvenido</string>
     <string name="welcome_page_subtitle">en &appName;</string>
-    <string name="welcome_page_1_message">Una aplicación de comunicación <b>segura</b>, <b>de código abierto</b> y <b>en francés</b>.</string>
+    <string name="welcome_page_1_message">Tu app de <b>comunicación empresarial</b>, siempre conectada.</string>
     <string name="welcome_page_2_title">Segura</string>
-    <string name="welcome_page_3_title">código abierto</string>
+    <string name="welcome_page_3_title">Simple</string>
     <string name="sip_address_copied_to_clipboard_toast">Dirección SIP copiada al portapapeles</string>
     <string name="new_account_configured_toast">Nueva cuenta configurada</string>
     <string name="file_successfully_exported_to_media_store_toast">El archivo se ha exportado a la galería nativa</string>
@@ -75,9 +75,9 @@
     <string name="assistant_dialog_general_terms_and_privacy_policy_message">Al continuar, aceptas nuestros %1$s y %2$s.</string>
     <string name="assistant_dialog_confirm_phone_number_title">Confirmar número de teléfono</string>
     <string name="assistant_account_login">Acceso</string>
-    <string name="assistant_scan_qr_code">Escanear código QR</string>
-    <string name="assistant_qr_code_invalid_toast">Código QR no válido!</string>
-    <string name="assistant_login_third_party_sip_account">Utilice una cuenta SIP de terceros</string>
+    <string name="assistant_scan_qr_code">Configurar con código QR</string>
+    <string name="assistant_qr_code_invalid_toast">Código QR no válido</string>
+    <string name="assistant_login_third_party_sip_account">Configurar manualmente</string>
     <string name="assistant_login_third_party_sip_account_title">Cuenta SIP de terceros</string>
     <string name="assistant_login_using_single_sign_on">Inicio de sesión único</string>
     <string name="assistant_login_cant_parse_address_toast">La dirección SIP no es válida!</string>
@@ -85,7 +85,8 @@
     <string name="assistant_no_account_yet">Aún no tienes cuenta?</string>
     <string name="assistant_account_register">Registrar</string>
     <string name="assistant_account_creation_sms_confirmation_title">Confirma tu número de teléfono</string>
-    <string name="welcome_page_3_message">Una aplicación <b>gratuita</b> y de código abierto desde <b>2001</b>.</string>
+    <string name="welcome_page_3_message">Llamadas, vídeo y mensajería desde una sola app, donde estés.</string>
+    <string name="history_list_empty_history">No se encontraron llamadas de esta cuenta…</string>
     <string name="export_file_to_documents_error_toast">Error tratando de exportar archivo a documentos</string>
     <string name="media_player_generic_error_toast">Error al intentar crear un reproductor multimedia</string>
     <string name="assistant_dialog_confirm_phone_number_message">¿Estás seguro que tu número de teléfono es %s?</string>
@@ -247,6 +248,10 @@
     <string name="settings_advanced_device_id_hint">Solo caracteres alfanuméricos</string>
     <string name="settings_advanced_upload_server_url">URL del servidor para compartir archivos</string>
     <string name="settings_advanced_logs_upload_server_url">URL del servidor para compartir registros</string>
+    <string name="settings_advanced_calls">Ajustes avanzados de llamadas</string>
+    <string name="settings_advanced_early_media_title">Medios tempranos</string>
+    <string name="settings_advanced_auto_answer_title">Respuesta automática</string>
+    <string name="settings_advanced_enable_auto_answer_video_send_receive">Responder automáticamente con vídeo activado en ambas direcciones</string>
     <string name="settings_advanced_use_smff_format_for_call_recordings_subtitle">Utilizará un formato de archivo propio</string>
     <string name="settings_advanced_media_encryption_title">Cifrado de medios</string>
     <string name="settings_advanced_media_encryption_mandatory_title">Cifrado obligatorio de los medios de comunicación</string>
@@ -257,7 +262,9 @@
     <string name="settings_advanced_enable_auto_answer_incoming_calls_after_delay_hint">Retraso en milisegundos</string>
     <string name="settings_developer_already_enabled_toast">Configuración de desarrollador ya habilitada</string>
     <string name="manage_account_status_disconnected_summary">Esta cuenta está sin conexión, probablemente porque no estás conectado a Internet en este momento.</string>
-    <string name="manage_account_dialog_international_prefix_help_message">Seleccione su país para permitir que &amp;nombre de aplicación; coincida con sus contactos.</string>
+    <string name="manage_account_dialog_international_prefix_help_message">Seleccione su país para permitir que &appName; identifique sus contactos.</string>
+    <string name="manage_account_dialog_remove_account_title">¿Cerrar sesión?</string>
+    <string name="manage_account_dialog_remove_account_message">Tu cuenta será eliminada de este dispositivo.</string>
     <string name="manage_account_details_title">Detalles</string>
     <string name="settings_advanced_remote_provisioning_url">URL de aprovisionamiento remoto</string>
     <string name="settings_advanced_download_apply_remote_provisioning">Descargar y aplicar</string>
@@ -268,7 +275,7 @@
     <string name="settings_advanced_audio_codecs_mono_subtitle">mono</string>
     <string name="settings_advanced_audio_codecs_stereo_subtitle">estereo</string>
     <string name="settings_advanced_video_codecs_title">Códecs de video</string>
-    <string name="settings_advanced_go_to_android_app_settings_title">&amp;nombre de aplicación; Configuración de Android</string>
+    <string name="settings_advanced_go_to_android_app_settings_title">Ajustes de Android de &appName;</string>
     <string name="settings_developer_title">Configuración del desarrollador</string>
     <string name="settings_developer_show_title">Mostrar configuración del desarrollador</string>
     <string name="settings_developer_enabled_toast">Configuración de desarrollador habilitada</string>

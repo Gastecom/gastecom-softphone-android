@@ -157,8 +157,6 @@ class LandingFragment : GenericFragment() {
             }
         }
 
-        // Force navigation to third party SIP account login
-        goToLoginThirdPartySipAccountFragment(true)
     }
 
     private fun goToRegisterFragment() {

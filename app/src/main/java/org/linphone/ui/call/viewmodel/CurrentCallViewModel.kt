@@ -327,6 +327,7 @@ class CurrentCallViewModel
                 isVideoEnabled.postValue(call.params.isVideoEnabled)
                 updateVideoDirection(call.params.videoDirection)
             } else if (LinphoneUtils.isCallEnding(call.state)) {
+                videoUpdateInProgress.postValue(false)
                 // If current call is being terminated but there is at least one other call, switch
                 val core = call.core
                 val callsCount = core.callsNb

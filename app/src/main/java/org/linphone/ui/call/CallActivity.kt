@@ -250,10 +250,13 @@ class CallActivity : GenericActivity() {
         callViewModel.requestCameraPermission.observe(this) {
             it.consume {
                 if (ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.CAMERA)) {
-                    Log.w("$TAG Asking for CAMERA permission")
+                    Log.w("$TAG Asking for CAMERA permission (rationale)")
+                    requestCameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+                } else if (ActivityCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+                    Log.w("$TAG Requesting CAMERA permission for the first time")
                     requestCameraPermissionLauncher.launch(Manifest.permission.CAMERA)
                 } else {
-                    Log.i("$TAG Permission request for CAMERA will be automatically denied, go to android app settings instead")
+                    Log.i("$TAG CAMERA permission permanently denied, going to app settings")
                     goToAndroidPermissionSettings()
                 }
             }

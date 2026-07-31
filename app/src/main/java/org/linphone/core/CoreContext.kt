@@ -495,6 +495,21 @@ class CoreContext
                         return
                     }
 
+                    // If core already has credentials for this account (e.g. from provisioning XML
+                    // applied slightly after the first REGISTER attempt), use them silently.
+                    val authRealm = authInfo.realm ?: ""
+                    val authUsername = authInfo.username ?: ""
+                    val authDomain = authInfo.domain ?: ""
+                    val storedAuth = core.findAuthInfo(authRealm, authUsername, authDomain)
+                    if (storedAuth != null && (!storedAuth.password.isNullOrEmpty() || !storedAuth.ha1.isNullOrEmpty())) {
+                        Log.i(
+                            "$TAG Credentials already stored for $authUsername@$authDomain, refreshing register silently"
+                        )
+                        core.addAuthInfo(storedAuth)
+                        accountFound.refreshRegister()
+                        return
+                    }
+
                     val identity = "${authInfo.username}@${authInfo.domain}"
                     Log.i(
                         "$TAG Authentication requested method is HttpDigest, showing dialog asking user for password for identity [$identity]"
@@ -530,6 +545,14 @@ class CoreContext
                     Log.i(
                         "$TAG Newly added account (or the whole Core) doesn't support push notifications but keep-alive foreground service is already enabled, nothing to do"
                     )
+                }
+            } else {
+                // Gastecom: push proxy handles FCM for all domains — keep-alive not needed.
+                // Reset keep_service_alive so the "Salir de la aplicación" button stays hidden.
+                if (corePreferences.keepServiceAlive) {
+                    Log.i("$TAG Push notifications available, disabling unnecessary keep-alive service")
+                    corePreferences.keepServiceAlive = false
+                    stopKeepAliveService()
                 }
             }
         }
@@ -685,10 +708,8 @@ class CoreContext
                 removePortFromSipIdentity()
             }
 
-            if (core.logCollectionUploadServerUrl.isNullOrEmpty()) {
-                Log.w("$TAG Logs sharing server URL not set, fixing that")
-                core.logCollectionUploadServerUrl = "https://files.linphone.org/http-file-transfer-server/hft.php"
-            }
+            // Do not restore the linphone.org logs sharing server URL: it is deliberately left
+            // empty in linphonerc_default so SIP traces are never uploaded to a third party.
 
             corePreferences.linphoneConfigurationVersion = currentVersion
             Log.w(
@@ -923,9 +944,7 @@ class CoreContext
             return
         }
 
-        if (forceZRTP) {
-            params.mediaEncryption = MediaEncryption.ZRTP
-        }
+        params.mediaEncryption = MediaEncryption.SRTP
 
         params.recordFile = LinphoneUtils.getRecordingFilePathForAddress(address)
 
@@ -1012,6 +1031,7 @@ class CoreContext
             return
         }
 
+        params.mediaEncryption = MediaEncryption.SRTP
         params.recordFile = LinphoneUtils.getRecordingFilePathForAddress(call.remoteAddress)
 
         /*if (LinphoneUtils.checkIfNetworkHasLowBandwidth(context)) {
@@ -1170,16 +1190,8 @@ class CoreContext
 
     @WorkerThread
     private fun disablePushNotificationsFromThirdPartySipAccounts() {
-        for (account in core.accountList) {
-            val params = account.params
-            val pushAvailableForDomain = params.identityAddress?.domain in corePreferences.pushNotificationCompatibleDomains
-            if (!pushAvailableForDomain && params.pushNotificationAllowed) {
-                val clone = params.clone()
-                clone.pushNotificationAllowed = false
-                Log.w("$TAG Updating account [${params.identityAddress?.asStringUriOnly()}] params to disable push notifications, they won't work and may cause issues when used with UDP transport protocol")
-                account.params = clone
-            }
-        }
+        // Gastecom: push proxy on 185.179.185.209:5060 handles FCM for all domains.
+        // Do not restrict push by domain — allow push for any third-party SIP account.
     }
 
     @WorkerThread
@@ -1231,9 +1243,7 @@ class CoreContext
         if (core.fileTransferServer == "https://www.linphone.org:444/lft.php") {
             core.fileTransferServer = "https://files.linphone.org/http-file-transfer-server/hft.php"
         }
-        if (core.logCollectionUploadServerUrl == "https://www.linphone.org:444/lft.php") {
-            core.logCollectionUploadServerUrl = "https://files.linphone.org/http-file-transfer-server/hft.php"
-        }
+        // Logs sharing server URL is intentionally not migrated, see onCoreStarted()
 
         Log.i("$TAG IMDN threshold set to 1 (meaning only sender will receive delivery & read notifications)")
         core.imdnToEverybodyThreshold = 1

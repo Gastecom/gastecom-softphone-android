@@ -25,15 +25,15 @@
             app:barrierDirection="start"
             app:constraint_referenced_ids="voicemail_count, voicemail_icon, notifications_count, menu" />
 
-        <include
+        <ImageView
             android:id="@+id/avatar"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
             android:layout_marginStart="12dp"
             android:layout_marginTop="5dp"
             android:layout_marginBottom="5dp"
-            layout="@layout/contact_avatar"
-            bind:model="@{model}"
+            android:src="@mipmap/ic_launcher_round"
+            android:contentDescription="@null"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />

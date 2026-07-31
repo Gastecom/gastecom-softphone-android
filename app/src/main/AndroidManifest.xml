@@ -42,6 +42,8 @@
     <!-- Needed for auto start at boot if keep alive service is enabled -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
+    <!-- Backup stays allowed but the files holding the SIP credentials are excluded, see
+    res/xml/data_extraction_rules.xml (API 31+) and res/xml/backup_rules.xml (API 28 to 30) -->
     <application
         android:name=".LinphoneApplication"
         android:allowBackup="true"

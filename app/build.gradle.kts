@@ -14,7 +14,7 @@ plugins {
     alias(libs.plugins.navigation)
 }
 
-val packageName = "org.linphone"
+val packageName = "es.gastecom.softphone"
 val useDifferentPackageNameForDebugBuild = false
 
 val sdkPath = providers.gradleProperty("LinphoneSdkBuildDir").get()
@@ -29,6 +29,22 @@ if (firebaseCloudMessagingAvailable) {
     apply<GoogleServicesPlugin>()
 } else {
     println("google-services.json not found, disabling Firebase CloudMessaging feature")
+    // The keep alive foreground service is disabled in this fork, so FCM is the only way to
+    // wake the app up for an incoming call: a release APK without google-services.json would
+    // ship with no push at all. Debug builds are still allowed to build without it.
+    gradle.taskGraph.whenReady {
+        val buildingRelease = allTasks.any {
+            it.name.startsWith("assembleRelease") ||
+                it.name.startsWith("bundleRelease") ||
+                it.name.startsWith("packageRelease")
+        }
+        if (buildingRelease) {
+            throw GradleException(
+                "google-services.json is missing: a release build would have no Firebase CloudMessaging, " +
+                    "hence no push notifications and no incoming calls. Add app/google-services.json before building a release."
+            )
+        }
+    }
 }
 if (crashlyticsAvailable) {
     println("google-services.json found and Linphone SDK libs-debug folder found, enabling Crashlytics feature")
@@ -37,7 +53,7 @@ if (crashlyticsAvailable) {
     println("Crashlytics has been disabled because either google-services.json file wasn't found or local Linphone SDK build folder isn't configured")
 }
 
-var gitVersion = "6.1.0-alpha"
+var gitVersion = "6.1.0"
 var gitBranch = ""
 try {
     val gitDescribe = ProcessBuilder()
@@ -106,8 +122,10 @@ android {
         applicationId = packageName
         minSdk = 28
         targetSdk = 36
-        versionCode = 601002 // 6.01.002
-        versionName = "6.1.0-alpha"
+        // Debe superar el 601002 del commit 12fa13aab: Android rechaza instalar un
+        // versionCode menor, y la migracion de CoreContext compara contra el guardado.
+        versionCode = 601003 // 6.01.003
+        versionName = "6.1.1"
 
         manifestPlaceholders["appAuthRedirectScheme"] = packageName
 
@@ -128,20 +146,26 @@ android {
 
     val keystorePropertiesFile = rootProject.file("keystore.properties")
     val keystoreProperties = Properties()
-    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+    // Loading it unconditionally made a fresh clone fail every variant, assembleDebug included.
+    // When absent, the release signing config is simply left unconfigured.
+    if (keystorePropertiesFile.exists()) {
+        keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+    } else {
+        println("keystore.properties not found, release signing config won't be configured")
+    }
 
     signingConfigs {
         create("release") {
-            val keyStorePath = keystoreProperties["storeFile"] as String
-            val keyStore = project.file(keyStorePath)
-            if (keyStore.exists()) {
+            val keyStorePath = keystoreProperties["storeFile"] as? String
+            val keyStore = keyStorePath?.let { project.file(it) }
+            if (keyStore != null && keyStore.exists()) {
                 storeFile = keyStore
                 storePassword = keystoreProperties["storePassword"] as String
                 keyAlias = keystoreProperties["keyAlias"] as String
                 keyPassword = keystoreProperties["keyPassword"] as String
                 println("Signing config release is using keystore [$storeFile]")
             } else {
-                println("Keystore [$storeFile] doesn't exists!")
+                println("Keystore [$keyStorePath] doesn't exists!")
             }
         }
     }
@@ -217,6 +241,7 @@ android {
 
     lint {
         abortOnError = false
+        checkReleaseBuilds = false
     }
 }
 

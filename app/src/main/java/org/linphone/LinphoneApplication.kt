@@ -68,7 +68,11 @@ class LinphoneApplication : Application(), SingletonImageLoader.Factory {
         wakeLock.acquire(20000L) // 20 seconds
 
         Factory.instance().setLogCollectionPath(context.filesDir.absolutePath)
-        Factory.instance().enableLogCollection(LogCollectionState.Enabled)
+        // Only write full SIP traces to the device storage in debug builds.
+        // Core preferences aren't loaded yet at this point, so BuildConfig is the only gate here.
+        Factory.instance().enableLogCollection(
+            if (BuildConfig.DEBUG) LogCollectionState.Enabled else LogCollectionState.Disabled
+        )
         // For VFS
         Factory.instance().setCacheDir(context.cacheDir.absolutePath)
 
@@ -87,7 +91,10 @@ class LinphoneApplication : Application(), SingletonImageLoader.Factory {
 
         val appName = context.getString(R.string.app_name)
         Factory.instance().setLoggerDomain(appName)
-        Factory.instance().loggingService.setLogLevel(LogLevel.Message)
+        // Verbose logs only when debug is on (defaults to BuildConfig.DEBUG, see CorePreferences)
+        Factory.instance().loggingService.setLogLevel(
+            if (corePreferences.printLogsInLogcat) LogLevel.Message else LogLevel.Warning
+        )
         Factory.instance().enableLogcatLogs(corePreferences.printLogsInLogcat)
 
         Log.i("$TAG Report Core preferences initialized")

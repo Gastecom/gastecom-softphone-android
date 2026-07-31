@@ -58,14 +58,14 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
 
-        <include
+        <ImageView
             android:id="@+id/avatar"
             android:onClick="@{() -> viewModel.openDrawerMenu()}"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
             android:layout_marginStart="5dp"
-            layout="@layout/contact_avatar"
-            bind:model="@{viewModel.account}"
+            android:src="@mipmap/ic_launcher_round"
+            android:contentDescription="@null"
             app:layout_constraintStart_toEndOf="@id/drawer_menu"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"/>
