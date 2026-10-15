@@ -22,7 +22,14 @@ val googleServices = File(projectDir.absolutePath + "/google-services.json")
 val linphoneLibs = File("$sdkPath/libs/")
 val linphoneDebugLibs = File("$sdkPath/libs-debug/")
 val firebaseCloudMessagingAvailable = googleServices.exists()
-val crashlyticsAvailable = googleServices.exists() && linphoneLibs.exists() && linphoneDebugLibs.exists()
+// Gastecom (2026-10-15): Crashlytics SIEMPRE desactivado. Antes se activaba
+// solo si existian google-services.json y las libs locales del SDK, asi que
+// dependia del equipo que compilara. La politica de privacidad del softphone
+// declara "sin informes de fallos de terceros"; esto lo garantiza.
+
+@Suppress("unused")
+val crashlyticsLibsPresent = googleServices.exists() && linphoneLibs.exists() && linphoneDebugLibs.exists()
+val crashlyticsAvailable = false
 
 if (firebaseCloudMessagingAvailable) {
     println("google-services.json found, enabling Firebase CloudMessaging feature")
