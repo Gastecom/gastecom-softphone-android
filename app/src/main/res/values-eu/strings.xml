@@ -869,4 +869,5 @@
     <string name="content_description_close_drawer_menu">Menua ixten du</string>
     <string name="gastecom_provisioning_rejected">Konfigurazioa baztertu da: jatorria ez da Gastecom-en zerbitzari bat. Zure telefonoa konfiguratzea espero bazenuen, jakinarazi sail teknikoari.</string>
     <string name="gastecom_emergency_call_redirected">Larrialdietarako deiak (%1$s) ez daude erabilgarri softphonean. Telefonoaren markagailua irekitzen da linea mugikorretik deitzeko.</string>
+    <string name="gastecom_emergency_open_phone_app">Larrialdietarako deiak (%1$s) ez daude erabilgarri softphonean. Ireki mugikorreko Telefonoa aplikazioa eta markatu %1$s.</string>
 </resources>

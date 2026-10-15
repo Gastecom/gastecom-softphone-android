@@ -65,16 +65,6 @@
          Los dos XML se conservan como defensa en profundidad por si algun dia se
          vuelve a permitir la copia. -->
 
-    <!-- Gastecom (2026-10-15): para encontrar el marcador del TELEFONO al
-         redirigir una llamada de emergencia (CoreContext.startCall). Desde
-         Android 11 queryIntentActivities no ve otras apps sin esta declaracion. -->
-    <queries>
-        <intent>
-            <action android:name="android.intent.action.DIAL" />
-            <data android:scheme="tel" />
-        </intent>
-    </queries>
-
     <application
         android:name=".LinphoneApplication"
         android:allowBackup="false"

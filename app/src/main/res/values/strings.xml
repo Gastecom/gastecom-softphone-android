@@ -1048,4 +1048,5 @@
     <!-- Seguridad: aviso cuando se rechaza un aprovisionamiento de origen no confiable -->
     <string name="gastecom_provisioning_rejected">Configuracion rechazada: el origen no es un servidor de Gastecom. Si esperabas configurar tu telefono, avisa al departamento tecnico.</string>
     <string name="gastecom_emergency_call_redirected">Las llamadas a emergencias (%1$s) no estan disponibles en el softphone. Se abre el marcador del telefono para llamar por la linea movil.</string>
+    <string name="gastecom_emergency_open_phone_app">Las llamadas a emergencias (%1$s) no estan disponibles en el softphone. Abre la aplicacion Telefono del movil y marca %1$s.</string>
 </resources>

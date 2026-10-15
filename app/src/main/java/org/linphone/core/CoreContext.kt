@@ -932,39 +932,42 @@ class CoreContext
         if (emergency != null) {
             Log.w("$TAG Llamada a emergencias [$emergency]: no se cursa por SIP, se abre el marcador del telefono")
             postOnMainThread {
+                // Esta app tambien declara DIAL tel: en el manifiesto: sin fijar el
+                // paquete, Android podria devolver el numero a nuestro marcador VoIP
+                // (que lo volveria a bloquear) o a otro softphone. Por eso SOLO se
+                // usa el marcador predeterminado del sistema; si no hay (o somos
+                // nosotros), no se lanza nada y el aviso pide abrir Telefono.
+                val telecom = context.getSystemService(android.telecom.TelecomManager::class.java)
+                val dialer = telecom?.defaultDialerPackage?.takeIf { it != context.packageName }
+                var opened = false
+                if (dialer != null) {
+                    try {
+                        val intent = android.content.Intent(
+                            android.content.Intent.ACTION_DIAL,
+                            android.net.Uri.parse("tel:$emergency")
+                        )
+                        intent.setPackage(dialer)
+                        intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                        context.startActivity(intent)
+                        opened = true
+                    } catch (e: Exception) {
+                        Log.e("$TAG No se pudo abrir el marcador del telefono [$dialer]: $e")
+                    }
+                } else {
+                    Log.w("$TAG No hay marcador predeterminado distinto de esta app")
+                }
                 android.widget.Toast.makeText(
                     context,
-                    context.getString(org.linphone.R.string.gastecom_emergency_call_redirected, emergency),
+                    context.getString(
+                        if (opened) {
+                            org.linphone.R.string.gastecom_emergency_call_redirected
+                        } else {
+                            org.linphone.R.string.gastecom_emergency_open_phone_app
+                        },
+                        emergency
+                    ),
                     android.widget.Toast.LENGTH_LONG
                 ).show()
-                try {
-                    val intent = android.content.Intent(
-                        android.content.Intent.ACTION_DIAL,
-                        android.net.Uri.parse("tel:$emergency")
-                    )
-                    // Esta app tambien declara DIAL tel: en el manifiesto: sin fijar
-                    // el paquete, Android podria devolver el numero a nuestro propio
-                    // marcador VoIP (que lo volveria a bloquear). Se dirige al
-                    // marcador predeterminado del sistema o, si no, a otro que no
-                    // sea el nuestro.
-                    val telecom = context.getSystemService(android.telecom.TelecomManager::class.java)
-                    val ownPackage = context.packageName
-                    var target = telecom?.defaultDialerPackage?.takeIf { it != ownPackage }
-                    if (target == null) {
-                        target = context.packageManager.queryIntentActivities(intent, 0)
-                            .map { it.activityInfo.packageName }
-                            .firstOrNull { it != ownPackage }
-                    }
-                    if (target != null) {
-                        intent.setPackage(target)
-                    } else {
-                        Log.w("$TAG No se encontro otro marcador; se deja elegir al sistema")
-                    }
-                    intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
-                    context.startActivity(intent)
-                } catch (e: Exception) {
-                    Log.e("$TAG No se pudo abrir el marcador del telefono: $e")
-                }
             }
             return
         }
