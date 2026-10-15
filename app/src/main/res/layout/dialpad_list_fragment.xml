@@ -42,14 +42,25 @@
                 android:background="@drawable/shape_squircle_white_r20_top_shadow"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/dialpad_content"
+            <!-- 2026-10-15: dentro de un NestedScrollView con fillViewport. Si el
+                 teclado cabe, se ve igual que antes (la capa interior ocupa
+                 toda la altura); si no cabe -movil bajo, letra del sistema
+                 grande, pantalla partida- se desplaza en vez de montar las
+                 teclas encima del boton de llamar. -->
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/dialpad_scroll"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
+                android:fillViewport="true"
                 android:background="@drawable/shape_squircle_white_r20_top_background"
                 android:layout_marginTop="@dimen/top_bar_height"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toTopOf="@id/bottom_nav_bar">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/dialpad_content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
 
                 <androidx.appcompat.widget.AppCompatTextView
                     style="@style/default_text_style_300"
@@ -95,6 +106,7 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/dialed_number"
                     app:layout_constraintBottom_toTopOf="@id/call"
+                    app:layout_constraintHeight_min="wrap"
                     app:flow_horizontalStyle="spread"
                     app:flow_wrapMode="aligned"
                     app:flow_verticalGap="10dp"
@@ -235,6 +247,7 @@
                     android:onClick="@{() -> viewModel.numpadModel.onCallClicked()}"
                     android:layout_width="0dp"
                     android:layout_height="@dimen/call_button_size"
+                    android:layout_marginTop="16dp"
                     android:layout_marginBottom="16dp"
                     android:paddingStart="30dp"
                     android:paddingTop="15dp"
@@ -250,6 +263,8 @@
                     app:layout_constraintBottom_toBottomOf="parent"/>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </androidx.core.widget.NestedScrollView>
 
             <include
                 android:id="@+id/bottom_nav_bar"
