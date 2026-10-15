@@ -725,14 +725,21 @@ class ConversationViewModel
         list.addAll(eventsList)
         val lastEvent = list.lastOrNull()
 
+        // Gastecom fix (2026-09-30): antes cada evento del lote hacia list.find{} sobre TODA
+        // eventsList (O(n) por mensaje entrante). En conversaciones largas con mucho scroll,
+        // eventsList crece de forma acumulativa y una rafaga de eventos se volvia O(n^2). Un
+        // solo barrido para construir el set de IDs ya presentes deja cada comprobacion en
+        // O(1). Ver RENDIMIENTO.md.
+        val existingMessageIds = list.mapNotNullTo(HashSet()) { eventLog ->
+            (eventLog.model as? MessageModel)?.chatMessage?.messageId
+        }
+
         // Prevents message duplicates
         val eventsToAdd = arrayListOf<EventLog>()
         for (event in eventLogs) {
             if (event.chatMessage != null && event.chatMessage?.messageId.orEmpty().isNotEmpty()) {
-                val found = list.find {
-                    it.model is MessageModel && it.model.chatMessage.messageId == event.chatMessage?.messageId
-                }
-                if (found == null) {
+                val found = existingMessageIds.contains(event.chatMessage?.messageId)
+                if (!found) {
                     eventsToAdd.add(event)
                 } else {
                     Log.w(

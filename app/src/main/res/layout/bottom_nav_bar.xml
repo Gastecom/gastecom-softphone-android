@@ -20,6 +20,26 @@
 
         <androidx.appcompat.widget.AppCompatTextView
             style="@style/bottom_nav_bar_label_style"
+            android:id="@+id/team"
+            android:onClick="@{() -> viewModel.navigateToTeam()}"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:paddingTop="9dp"
+            android:paddingBottom="8dp"
+            android:drawableTop="@drawable/users_three"
+            android:background="@drawable/squircle_transparent_button_background"
+            android:drawablePadding="4dp"
+            android:drawableTint="@{viewModel.teamSelected ? @color/main1_500 : @color/main2_600, default=@color/main2_600}"
+            android:text="@string/bottom_navigation_team_label"
+            android:visibility="@{viewModel.hideTeam ? View.GONE : View.VISIBLE}"
+            textFont="@{viewModel.teamSelected ? NotoSansFont.NotoSansBold : NotoSansFont.NotoSansRegular}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/contacts"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/bottom_nav_bar_label_style"
             android:id="@+id/contacts"
             android:onClick="@{() -> viewModel.navigateToContacts()}"
             android:layout_width="0dp"
@@ -33,8 +53,28 @@
             android:text="@string/bottom_navigation_contacts_label"
             textFont="@{viewModel.contactsSelected ? NotoSansFont.NotoSansBold : NotoSansFont.NotoSansRegular}"
             app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/dialpad"
+            app:layout_constraintStart_toEndOf="@id/team"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Gastecom: pestaña "Teclado" fija, igual que en el 3CX de referencia. -->
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/bottom_nav_bar_label_style"
+            android:id="@+id/dialpad"
+            android:onClick="@{() -> viewModel.navigateToDialpad()}"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:paddingTop="9dp"
+            android:paddingBottom="8dp"
+            android:drawableTop="@drawable/numpad"
+            android:background="@drawable/squircle_transparent_button_background"
+            android:drawablePadding="4dp"
+            android:drawableTint="@{viewModel.dialpadSelected ? @color/main1_500 : @color/main2_600, default=@color/main2_600}"
+            android:text="@string/bottom_navigation_dialpad_label"
+            textFont="@{viewModel.dialpadSelected ? NotoSansFont.NotoSansBold : NotoSansFont.NotoSansRegular}"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/calls"
-            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintStart_toEndOf="@id/contacts"
             app:layout_constraintTop_toTopOf="parent" />
 
         <androidx.appcompat.widget.AppCompatTextView
@@ -53,7 +93,7 @@
             textFont="@{viewModel.callsSelected ? NotoSansFont.NotoSansBold : NotoSansFont.NotoSansRegular}"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/conversations"
-            app:layout_constraintStart_toEndOf="@id/contacts"
+            app:layout_constraintStart_toEndOf="@id/dialpad"
             app:layout_constraintTop_toTopOf="parent" />
 
         <androidx.appcompat.widget.AppCompatTextView

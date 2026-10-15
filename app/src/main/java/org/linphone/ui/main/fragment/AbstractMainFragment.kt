@@ -44,8 +44,10 @@ import org.linphone.databinding.MainActivityTopBarBinding
 import org.linphone.ui.main.MainActivity
 import org.linphone.ui.main.chat.fragment.ConversationsListFragmentDirections
 import org.linphone.ui.main.contacts.fragment.ContactsListFragmentDirections
+import org.linphone.ui.main.dialpad.fragment.DialpadListFragmentDirections
 import org.linphone.ui.main.history.fragment.HistoryListFragmentDirections
 import org.linphone.ui.main.meetings.fragment.MeetingsListFragmentDirections
+import org.linphone.ui.main.team.fragment.TeamListFragmentDirections
 import org.linphone.ui.main.viewmodel.AbstractMainViewModel
 import org.linphone.utils.Event
 import org.linphone.utils.SlidingPaneBackPressedCallback
@@ -140,10 +142,26 @@ abstract class AbstractMainFragment : GenericMainFragment() {
             sharedViewModel.refreshDrawerMenuAccountsListEvent.value = Event(false)
         }
 
+        viewModel.navigateToTeamEvent.observe(viewLifecycleOwner) {
+            it.consume {
+                if (currentFragmentId != R.id.teamListFragment) {
+                    goToTeamList()
+                }
+            }
+        }
+
         viewModel.navigateToContactsEvent.observe(viewLifecycleOwner) {
             it.consume {
                 if (currentFragmentId != R.id.contactsListFragment) {
                     goToContactsList()
+                }
+            }
+        }
+
+        viewModel.navigateToDialpadEvent.observe(viewLifecycleOwner) {
+            it.consume {
+                if (currentFragmentId != R.id.dialpadListFragment) {
+                    goToDialpadList()
                 }
             }
         }
@@ -179,7 +197,9 @@ abstract class AbstractMainFragment : GenericMainFragment() {
         }
 
         sharedViewModel.currentlyDisplayedFragment.observe(viewLifecycleOwner) {
+            viewModel.teamSelected.value = it == R.id.teamListFragment
             viewModel.contactsSelected.value = it == R.id.contactsListFragment
+            viewModel.dialpadSelected.value = it == R.id.dialpadListFragment
             viewModel.callsSelected.value = it == R.id.historyListFragment
             viewModel.conversationsSelected.value = it == R.id.conversationsListFragment
             viewModel.meetingsSelected.value = it == R.id.meetingsListFragment
@@ -314,9 +334,21 @@ abstract class AbstractMainFragment : GenericMainFragment() {
     private fun initNavigation(@IdRes fragmentId: Int) {
         currentFragmentId = fragmentId
 
+        sharedViewModel.navigateToTeamEvent.observe(viewLifecycleOwner) {
+            it.consume {
+                goToTeamList()
+            }
+        }
+
         sharedViewModel.navigateToContactsEvent.observe(viewLifecycleOwner) {
             it.consume {
                 goToContactsList()
+            }
+        }
+
+        sharedViewModel.navigateToDialpadEvent.observe(viewLifecycleOwner) {
+            it.consume {
+                goToDialpadList()
             }
         }
 
@@ -365,6 +397,16 @@ abstract class AbstractMainFragment : GenericMainFragment() {
                 val action = HistoryListFragmentDirections.actionHistoryListFragmentToContactsListFragment()
                 navigateTo(action)
             }
+            R.id.teamListFragment -> {
+                Log.i("$TAG Leaving team list")
+                val action = TeamListFragmentDirections.actionTeamListFragmentToContactsListFragment()
+                navigateTo(action)
+            }
+            R.id.dialpadListFragment -> {
+                Log.i("$TAG Leaving dialpad")
+                val action = DialpadListFragmentDirections.actionDialpadListFragmentToContactsListFragment()
+                navigateTo(action)
+            }
         }
     }
 
@@ -384,6 +426,16 @@ abstract class AbstractMainFragment : GenericMainFragment() {
             R.id.meetingsListFragment -> {
                 Log.i("$TAG Leaving meetings list")
                 val action = MeetingsListFragmentDirections.actionMeetingsListFragmentToHistoryListFragment()
+                navigateTo(action)
+            }
+            R.id.teamListFragment -> {
+                Log.i("$TAG Leaving team list")
+                val action = TeamListFragmentDirections.actionTeamListFragmentToHistoryListFragment()
+                navigateTo(action)
+            }
+            R.id.dialpadListFragment -> {
+                Log.i("$TAG Leaving dialpad")
+                val action = DialpadListFragmentDirections.actionDialpadListFragmentToHistoryListFragment()
                 navigateTo(action)
             }
         }
@@ -407,6 +459,16 @@ abstract class AbstractMainFragment : GenericMainFragment() {
                 val action = HistoryListFragmentDirections.actionHistoryListFragmentToConversationsListFragment()
                 navigateTo(action)
             }
+            R.id.teamListFragment -> {
+                Log.i("$TAG Leaving team list")
+                val action = TeamListFragmentDirections.actionTeamListFragmentToConversationsListFragment()
+                navigateTo(action)
+            }
+            R.id.dialpadListFragment -> {
+                Log.i("$TAG Leaving dialpad")
+                val action = DialpadListFragmentDirections.actionDialpadListFragmentToConversationsListFragment()
+                navigateTo(action)
+            }
         }
     }
 
@@ -426,6 +488,78 @@ abstract class AbstractMainFragment : GenericMainFragment() {
             R.id.historyListFragment -> {
                 Log.i("$TAG Leaving history list")
                 val action = HistoryListFragmentDirections.actionHistoryListFragmentToMeetingsListFragment()
+                navigateTo(action)
+            }
+            R.id.teamListFragment -> {
+                Log.i("$TAG Leaving team list")
+                val action = TeamListFragmentDirections.actionTeamListFragmentToMeetingsListFragment()
+                navigateTo(action)
+            }
+            R.id.dialpadListFragment -> {
+                Log.i("$TAG Leaving dialpad")
+                val action = DialpadListFragmentDirections.actionDialpadListFragmentToMeetingsListFragment()
+                navigateTo(action)
+            }
+        }
+    }
+
+    private fun goToTeamList() {
+        Log.i("$TAG Navigating to team list")
+        when (currentFragmentId) {
+            R.id.conversationsListFragment -> {
+                Log.i("$TAG Leaving conversations list")
+                val action = ConversationsListFragmentDirections.actionConversationsListFragmentToTeamListFragment()
+                navigateTo(action)
+            }
+            R.id.contactsListFragment -> {
+                Log.i("$TAG Leaving contacts list")
+                val action = ContactsListFragmentDirections.actionContactsListFragmentToTeamListFragment()
+                navigateTo(action)
+            }
+            R.id.historyListFragment -> {
+                Log.i("$TAG Leaving history list")
+                val action = HistoryListFragmentDirections.actionHistoryListFragmentToTeamListFragment()
+                navigateTo(action)
+            }
+            R.id.meetingsListFragment -> {
+                Log.i("$TAG Leaving meetings list")
+                val action = MeetingsListFragmentDirections.actionMeetingsListFragmentToTeamListFragment()
+                navigateTo(action)
+            }
+            R.id.dialpadListFragment -> {
+                Log.i("$TAG Leaving dialpad")
+                val action = DialpadListFragmentDirections.actionDialpadListFragmentToTeamListFragment()
+                navigateTo(action)
+            }
+        }
+    }
+
+    private fun goToDialpadList() {
+        Log.i("$TAG Navigating to dialpad")
+        when (currentFragmentId) {
+            R.id.conversationsListFragment -> {
+                Log.i("$TAG Leaving conversations list")
+                val action = ConversationsListFragmentDirections.actionConversationsListFragmentToDialpadListFragment()
+                navigateTo(action)
+            }
+            R.id.contactsListFragment -> {
+                Log.i("$TAG Leaving contacts list")
+                val action = ContactsListFragmentDirections.actionContactsListFragmentToDialpadListFragment()
+                navigateTo(action)
+            }
+            R.id.historyListFragment -> {
+                Log.i("$TAG Leaving history list")
+                val action = HistoryListFragmentDirections.actionHistoryListFragmentToDialpadListFragment()
+                navigateTo(action)
+            }
+            R.id.meetingsListFragment -> {
+                Log.i("$TAG Leaving meetings list")
+                val action = MeetingsListFragmentDirections.actionMeetingsListFragmentToDialpadListFragment()
+                navigateTo(action)
+            }
+            R.id.teamListFragment -> {
+                Log.i("$TAG Leaving team list")
+                val action = TeamListFragmentDirections.actionTeamListFragmentToDialpadListFragment()
                 navigateTo(action)
             }
         }

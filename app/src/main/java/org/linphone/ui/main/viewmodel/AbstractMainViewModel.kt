@@ -52,13 +52,23 @@ open class AbstractMainViewModel
 
     val searchFilter = MutableLiveData<String>()
 
+    // Gastecom: pestaña "Equipo" (BLF), igual que en el softphone de PC.
+    val teamSelected = MutableLiveData<Boolean>()
+
     val contactsSelected = MutableLiveData<Boolean>()
+
+    // Gastecom: pestaña "Teclado" fija, igual que en el 3CX de referencia.
+    val dialpadSelected = MutableLiveData<Boolean>()
 
     val callsSelected = MutableLiveData<Boolean>()
 
     val conversationsSelected = MutableLiveData<Boolean>()
 
     val meetingsSelected = MutableLiveData<Boolean>()
+
+    // Gastecom: solo se muestra si el perfil trae la sección "gastecom_team"
+    // en el aprovisionamiento -mismo criterio que TeamCpp.available en PC-.
+    val hideTeam = MutableLiveData<Boolean>()
 
     val hideConversations = MutableLiveData<Boolean>()
 
@@ -84,7 +94,15 @@ open class AbstractMainViewModel
         MutableLiveData<Event<Boolean>>()
     }
 
+    val navigateToTeamEvent: MutableLiveData<Event<Boolean>> by lazy {
+        MutableLiveData<Event<Boolean>>()
+    }
+
     val navigateToContactsEvent: MutableLiveData<Event<Boolean>> by lazy {
+        MutableLiveData<Event<Boolean>>()
+    }
+
+    val navigateToDialpadEvent: MutableLiveData<Event<Boolean>> by lazy {
         MutableLiveData<Event<Boolean>>()
     }
 
@@ -258,8 +276,18 @@ open class AbstractMainViewModel
     }
 
     @UiThread
+    fun navigateToTeam() {
+        navigateToTeamEvent.value = Event(true)
+    }
+
+    @UiThread
     fun navigateToContacts() {
         navigateToContactsEvent.value = Event(true)
+    }
+
+    @UiThread
+    fun navigateToDialpad() {
+        navigateToDialpadEvent.value = Event(true)
     }
 
     @UiThread
@@ -336,6 +364,16 @@ open class AbstractMainViewModel
         )
         val hideGroupCall = corePreferences.disableMeetings || !conferencingAvailable
         hideMeetings.postValue(hideGroupCall)
+
+        // Gastecom: la pestaña "Equipo" solo aparece si el aprovisionamiento
+        // trae la sección "gastecom_team" (al menos un member_0), igual que
+        // TeamCpp.available en el softphone de PC.
+        val hasTeamSection = coreContext.core.config.getString(
+            "gastecom_team",
+            "member_0",
+            ""
+        ).orEmpty().isNotEmpty()
+        hideTeam.postValue(!hasTeamSection)
     }
 
     @WorkerThread

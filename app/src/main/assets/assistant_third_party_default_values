@@ -32,7 +32,9 @@
   </section>
   <section name="sip">
     <entry name="media_encryption">srtp</entry>
-    <entry name="media_encryption_mandatory" overwrite="true">0</entry>
+    <!-- Gastecom (2026-10-15): 1, igual que linphonerc_factory y el portal. Con 0
+         este XML anulaba el obligatorio en las cuentas SIP manuales. -->
+    <entry name="media_encryption_mandatory" overwrite="true">1</entry>
   </section>
   <section name="ui">
     <entry name="automatically_show_dialpad" overwrite="true">1</entry>

@@ -1487,16 +1487,26 @@ class NotificationsManager
         val style = NotificationCompat.MessagingStyle(me)
         val allPersons = arrayListOf<Person>()
 
+        // Gastecom fix (2026-09-30): getPerson()/getAvatarBitmap() decodifican el avatar del
+        // contacto desde disco. Antes se llamaban por cada mensaje del bucle aunque sean del
+        // mismo remitente -en una conversacion con muchos mensajes sin leer del mismo contacto,
+        // solo el ultimo valor se usa (lastPersonAvatar se sobreescribe cada vuelta), el resto
+        // se decodificaba y se descartaba. Cachear por remitente evita el trabajo repetido. Ver
+        // RENDIMIENTO.md.
+        val personCache = HashMap<Any, Person>()
+        val avatarCache = HashMap<Any, Bitmap?>()
+
         var lastPersonAvatar: Bitmap? = null
         var lastPerson: Person? = null
         for (message in notifiable.messages) {
             val friend = message.friend
-            val person = getPerson(friend, message.sender)
+            val personKey: Any = friend ?: message.sender
+            val person = personCache.getOrPut(personKey) { getPerson(friend, message.sender) }
 
             if (!message.isOutgoing) {
                 // We don't want to see our own avatar
                 lastPerson = person
-                lastPersonAvatar = friend?.getAvatarBitmap()
+                lastPersonAvatar = avatarCache.getOrPut(personKey) { friend?.getAvatarBitmap() }
 
                 if (allPersons.find { it.key == person.key } == null) {
                     allPersons.add(person)

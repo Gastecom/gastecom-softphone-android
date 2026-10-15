@@ -231,11 +231,36 @@ class HelpViewModel
         }
     }
 
+    /**
+     * Oculta las credenciales del volcado de configuración.
+     *
+     * core.config.dump() incluye la sección [auth_info_0] con `passwd=` en claro,
+     * y el fichero acaba en cacheDir, que provider_paths.xml hace compartible.
+     * El flujo típico de soporte —"toca aquí y mándame el fichero"— sacaba la
+     * contraseña SIP del terminal por WhatsApp o correo. Se conserva todo lo
+     * demás, que es lo que sirve para diagnosticar.
+     */
+    private fun redactarCredenciales(dump: String): String {
+        val clavesSensibles = listOf("passwd", "password", "ha1", "ldap_password", "realm_passwd")
+        return dump.lines().joinToString("\n") { linea ->
+            val clave = linea.substringBefore('=', "").trim()
+            if (clave.lowercase() in clavesSensibles && linea.contains('=')) {
+                "$clave=<oculto>"
+            } else if (clave.lowercase() == "config-uri") {
+                // 2026-10-14: el token de /config/<token> da acceso a todo lo de
+                // arriba (descarga el XML con la contrasena).
+                org.linphone.utils.ProvisioningGuard.redactToken(linea)
+            } else {
+                linea
+            }
+        }
+    }
+
     @UiThread
     fun showConfigFile() {
         coreContext.postOnCoreThread { core ->
             Log.i("$TAG Dumping & displaying Core's config")
-            val config = core.config.dump()
+            val config = redactarCredenciales(core.config.dump())
             val file = FileUtils.getFileStorageCacheDir(
                 "linphonerc.txt",
                 overrideExisting = true

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gastecom - pestaña "Equipo": lista de compañeros con estado en vivo
+     (BLF) y botones de llamar/mensaje. Sin panel de detalle -no hace falta,
+     las acciones ya estan en la fila-, por eso el panel derecho del
+     SlidingPaneLayout es un simple relleno vacio. -->
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:bind="http://schemas.android.com/tools">
+
+    <data>
+        <import type="android.view.View" />
+        <variable
+            name="viewModel"
+            type="org.linphone.ui.main.team.viewmodel.TeamListViewModel" />
+    </data>
+
+    <androidx.slidingpanelayout.widget.SlidingPaneLayout
+        android:id="@+id/sliding_pane_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="@dimen/sliding_pane_left_fragment_width"
+            android:layout_height="match_parent"
+            android:background="?attr/color_main1_500">
+
+            <include
+                android:id="@+id/top_bar"
+                layout="@layout/main_activity_top_bar"
+                bind:viewModel="@{viewModel}"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/top_bar_height"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+            <View
+                android:id="@+id/shadow_effect"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="@dimen/top_bar_shadow_height"
+                android:background="@drawable/shape_squircle_white_r20_top_shadow"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/team_list"
+                android:layout_width="match_parent"
+                android:background="@drawable/shape_squircle_white_r20_top_background"
+                android:layout_height="0dp"
+                android:layout_marginTop="@dimen/top_bar_height"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toTopOf="@id/bottom_nav_bar" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                style="@style/default_text_style_300"
+                android:id="@+id/empty_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="150dp"
+                android:gravity="center"
+                android:text="@string/team_list_empty"
+                android:visibility="@{viewModel.members.size() == 0 ? View.VISIBLE : View.GONE, default=gone}"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <include
+                android:id="@+id/bottom_nav_bar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                layout="@layout/bottom_nav_bar"
+                bind:viewModel="@{viewModel}"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <View
+            android:layout_width="@dimen/sliding_pane_right_fragment_width"
+            android:layout_height="match_parent"
+            android:background="?attr/color_background_contrast_in_dark_mode" />
+
+    </androidx.slidingpanelayout.widget.SlidingPaneLayout>
+
+</layout>

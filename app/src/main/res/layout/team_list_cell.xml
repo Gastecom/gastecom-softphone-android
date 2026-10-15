@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gastecom - fila de la pestaña "Equipo": avatar con inicial + estado en
+     vivo (BLF), nombre/extension, y botones de llamar/mensaje. -->
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <variable
+            name="model"
+            type="org.linphone.ui.main.team.model.TeamMemberModel" />
+        <variable
+            name="onCallClickListener"
+            type="android.view.View.OnClickListener" />
+        <variable
+            name="onMessageClickListener"
+            type="android.view.View.OnClickListener" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:background="@drawable/primary_cell_background">
+
+        <View
+            android:id="@+id/avatar_background"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/shape_circle_contact_avatar_background"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/default_text_style_700"
+            android:id="@+id/avatar_initial"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:gravity="center"
+            android:textColor="?attr/color_avatar_text"
+            android:textSize="16sp"
+            android:text="@{model.displayName.substring(0, 1).toUpperCase(), default=`C`}"
+            app:layout_constraintStart_toStartOf="@id/avatar_background"
+            app:layout_constraintEnd_toEndOf="@id/avatar_background"
+            app:layout_constraintTop_toTopOf="@id/avatar_background"
+            app:layout_constraintBottom_toBottomOf="@id/avatar_background" />
+
+        <ImageView
+            android:id="@+id/state_icon"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:src="@{model.stateIconRes, default=@drawable/led_not_registered}"
+            android:contentDescription="@null"
+            app:layout_constraintEnd_toEndOf="@id/avatar_background"
+            app:layout_constraintBottom_toBottomOf="@id/avatar_background" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/default_text_style"
+            android:id="@+id/name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:textSize="14sp"
+            android:textColor="?attr/color_main2_800"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:text="@{model.displayName + ` ` + model.ext, default=`Compañero 100 100`}"
+            app:layout_constraintStart_toEndOf="@id/avatar_background"
+            app:layout_constraintEnd_toStartOf="@id/call"
+            app:layout_constraintTop_toTopOf="@id/avatar_background"
+            app:layout_constraintBottom_toTopOf="@id/state_label" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/default_text_style_300"
+            android:id="@+id/state_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:textSize="12sp"
+            android:text="@{model.stateLabel, default=`Libre`}"
+            app:layout_constraintStart_toEndOf="@id/avatar_background"
+            app:layout_constraintEnd_toStartOf="@id/call"
+            app:layout_constraintTop_toBottomOf="@id/name"
+            app:layout_constraintBottom_toBottomOf="@id/avatar_background" />
+
+        <ImageView
+            android:onClick="@{onCallClickListener}"
+            android:id="@+id/call"
+            android:layout_width="@dimen/icon_size"
+            android:layout_height="@dimen/icon_size"
+            android:layout_marginEnd="12dp"
+            android:src="@drawable/phone"
+            android:contentDescription="@{@string/content_description_team_member_call(model.displayName)}"
+            app:tint="?attr/color_main2_500"
+            app:layout_constraintEnd_toStartOf="@id/message"
+            app:layout_constraintTop_toTopOf="@id/avatar_background"
+            app:layout_constraintBottom_toBottomOf="@id/avatar_background" />
+
+        <ImageView
+            android:onClick="@{onMessageClickListener}"
+            android:id="@+id/message"
+            android:layout_width="@dimen/icon_size"
+            android:layout_height="@dimen/icon_size"
+            android:src="@drawable/chat_teardrop_text"
+            android:contentDescription="@{@string/content_description_team_member_message(model.displayName)}"
+            app:tint="?attr/color_main2_500"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/avatar_background"
+            app:layout_constraintBottom_toBottomOf="@id/avatar_background" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

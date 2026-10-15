@@ -32,6 +32,7 @@ import org.linphone.utils.Event
 import org.linphone.R
 import org.linphone.core.GlobalState
 import org.linphone.utils.LinphoneUtils
+import org.linphone.utils.ProvisioningGuard
 
 class QrCodeViewModel
     @UiThread
@@ -72,19 +73,29 @@ class QrCodeViewModel
 
         @WorkerThread
         override fun onQrcodeFound(core: Core, result: String?) {
-            Log.i("$TAG QR Code found: [$result]")
+            Log.i("$TAG QR Code found: [${ProvisioningGuard.redactToken(result)}]")
             if (result == null) {
                 showRedToast(R.string.assistant_qr_code_invalid_toast, R.drawable.warning_circle)
             } else {
                 val url = LinphoneUtils.getRemoteProvisioningUrlFromUri(result)
                 if (url == null) {
-                    Log.e("$TAG The content of the QR Code [$result] doesn't seem to be a valid web URL")
+                    Log.e("$TAG The content of the QR Code [${ProvisioningGuard.redactToken(result)}] doesn't seem to be a valid web URL")
+                    showRedToast(R.string.assistant_qr_code_invalid_toast, R.drawable.warning_circle)
+                    return
+                }
+
+                // Un QR es tan poco de fiar como un enlace: una pegatina pegada
+                // encima de la buena, o un PDF por correo, reaprovisionaria el
+                // terminal contra el SBC de otro. Misma comprobacion que la via
+                // del esquema linphone-config:// (ProvisioningGuard).
+                if (!ProvisioningGuard.isAllowed(url)) {
+                    ProvisioningGuard.logRejected(url, "QR")
                     showRedToast(R.string.assistant_qr_code_invalid_toast, R.drawable.warning_circle)
                     return
                 }
 
                 Log.i(
-                    "$TAG Setting QR code URL [$url], restarting the Core outside of iterate() loop to apply configuration changes"
+                    "$TAG Setting QR code URL [${ProvisioningGuard.redactToken(url)}], restarting the Core outside of iterate() loop to apply configuration changes"
                 )
                 core.nativePreviewWindowId = null
                 core.isVideoPreviewEnabled = false

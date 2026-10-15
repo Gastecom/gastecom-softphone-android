@@ -50,6 +50,14 @@ class SharedMainViewModel
         MutableLiveData<Event<Boolean>>()
     }
 
+    val navigateToTeamEvent: MutableLiveData<Event<Boolean>> by lazy {
+        MutableLiveData<Event<Boolean>>()
+    }
+
+    val navigateToDialpadEvent: MutableLiveData<Event<Boolean>> by lazy {
+        MutableLiveData<Event<Boolean>>()
+    }
+
     val navigateToContactsEvent: MutableLiveData<Event<Boolean>> by lazy {
         MutableLiveData<Event<Boolean>>()
     }

@@ -76,6 +76,7 @@ import org.linphone.utils.DialogUtils
 import org.linphone.utils.Event
 import org.linphone.utils.FileUtils
 import org.linphone.utils.LinphoneUtils
+import org.linphone.utils.ProvisioningGuard
 import androidx.core.content.edit
 
 @UiThread
@@ -533,7 +534,7 @@ class MainActivity : GenericActivity() {
         val extras = intent.extras
         val hasExtra = extras != null && !extras.isEmpty
         Log.i(
-            "$TAG Handling intent action [${intent.action}], type [${intent.type}], data [${intent.data}] and has ${if (hasExtra) "extras" else "no extra"}"
+            "$TAG Handling intent action [${intent.action}], type [${intent.type}], data [${ProvisioningGuard.redactToken(intent.data)}] and has ${if (hasExtra) "extras" else "no extra"}"
         )
 
         val action = intent.action ?: return
@@ -766,7 +767,7 @@ class MainActivity : GenericActivity() {
             return
         }
 
-        Log.i("$TAG Found URI [$uri] as data for intent [${intent.action}]")
+        Log.i("$TAG Found URI [${ProvisioningGuard.redactToken(uri)}] as data for intent [${intent.action}]")
         val sipUriToCall = when {
             uri.startsWith("tel:") -> uri.substring("tel:".length)
             uri.startsWith("callto:") -> uri.substring("callto:".length)
@@ -777,29 +778,70 @@ class MainActivity : GenericActivity() {
             else -> uri.replace("%40", "@") // Unescape @ character if needed
         }
 
-        coreContext.postOnCoreThread {
-            val address = coreContext.core.interpretUrl(
-                sipUriToCall,
-                LinphoneUtils.applyInternationalPrefix()
-            )
-            Log.i("$TAG Interpreted SIP URI is [${address?.asStringUriOnly()}]")
-            if (address != null) {
-                coreContext.startAudioCall(address)
-            }
-        }
+        // Gastecom 2026-08-03: NO se llama automáticamente.
+        //
+        // Upstream hacía `coreContext.startAudioCall(address)` justo aquí. Con el
+        // intent-filter declarado BROWSABLE, cualquier web, correo, SMS o iframe que
+        // consiguiera un toque en un enlace tel:/sip: establecía una llamada al número
+        // que quisiera, sin que el usuario llegara a verlo.
+        //
+        // El riesgo real no es un permiso saltado (una app VoIP no necesita CALL_PHONE
+        // para su propia llamada SIP): es **facturación**. Las llamadas salen por los
+        // troncales de IvozProvider/CommsMundi, así que se traduce en fraude
+        // tarificario a numeración premium, y con 200 terminales un enlace circulando
+        // por la empresa da para mucho.
+        //
+        // Se MANTIENE el intent-filter a propósito: así Android sigue ofreciendo elegir
+        // entre la app de Teléfono y el softphone, que es el comportamiento que se
+        // quiere. Lo que cambia es que, al elegir el softphone, el número se deja
+        // PUESTO en el marcador y es el usuario quien pulsa llamar.
+        //
+        // Se prefija el número tal cual, sin `interpretUrl()`: es lo que el usuario
+        // espera ver, y el marcador ya lo interpreta al pulsar llamar.
+        Log.i(
+            "$TAG Número [$sipUriToCall] recibido desde un enlace externo: " +
+                "se deja en el marcador, NO se llama automáticamente"
+        )
+        findNavController().navigate(
+            R.id.startCallFragment,
+            bundleOf("numeroPrefijado" to sipUriToCall)
+        )
     }
 
+    /**
+     * Aplica un aprovisionamiento remoto recibido por el esquema linphone-config:
+     *
+     * Ese esquema está declarado BROWSABLE, así que cualquier página web, SMS o
+     * QR puede lanzarlo. Sin la comprobación, un simple enlace repunta el
+     * teléfono a un SIP ajeno y toda la telefonía pasa por él, sin que el
+     * usuario note nada: la app sigue mostrando "registrado".
+     *
+     * La lista de dominios y la comprobación viven en [ProvisioningGuard], no
+     * aquí: el QR (QrCodeViewModel) entra por otra puerta al mismo sitio y
+     * necesita la misma regla. Cuando estaba duplicada, se arregló esta vía y
+     * el QR se quedó abierto.
+     */
     private fun handleConfigIntent(uri: String) {
-        Log.i("$TAG Trying to parse config intent [$uri] as remote provisioning URL")
+        Log.i("$TAG Trying to parse config intent [${ProvisioningGuard.redactToken(uri)}] as remote provisioning URL")
         val url = LinphoneUtils.getRemoteProvisioningUrlFromUri(uri)
         if (url == null) {
-            Log.e("$TAG Couldn't parse URI [$uri] into a valid remote provisioning URL, aborting")
+            Log.e("$TAG Couldn't parse URI [${ProvisioningGuard.redactToken(uri)}] into a valid remote provisioning URL, aborting")
+            return
+        }
+
+        if (!ProvisioningGuard.isAllowed(url)) {
+            ProvisioningGuard.logRejected(url, "intent linphone-config")
+            android.widget.Toast.makeText(
+                this,
+                R.string.gastecom_provisioning_rejected,
+                android.widget.Toast.LENGTH_LONG
+            ).show()
             return
         }
 
         coreContext.postOnCoreThread { core ->
             core.provisioningUri = url
-            Log.w("$TAG Remote provisioning URL set to [$url], restarting Core now")
+            Log.w("$TAG Remote provisioning URL set to [${ProvisioningGuard.redactToken(url)}], restarting Core now")
             core.stop()
             Log.i("$TAG Core has been stopped, let's restart it")
             core.start()

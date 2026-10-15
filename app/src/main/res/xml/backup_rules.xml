@@ -16,4 +16,9 @@
     <exclude domain="file" path=".linphonerc"/>
     <exclude domain="file" path="linphonerc"/>
     <exclude domain="file" path="auth_state.json"/>
-</full-backup-content>
+        <exclude domain="database" path="linphone.db"/>  <!-- historial de llamadas y chats -->
+        <exclude domain="database" path="linphone.db-wal"/>  <!-- diario WAL del historial -->
+        <exclude domain="database" path="linphone.db-shm"/>  <!-- memoria compartida del historial -->
+        <exclude domain="file" path="linphone.db"/>  <!-- historial, si el SDK lo deja en filesDir -->
+        <exclude domain="sharedpref" path="push_notification_storage"/>  <!-- Call-ID SIP y payloads de push en claro -->
+    </full-backup-content>

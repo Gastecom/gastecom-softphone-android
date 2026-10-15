@@ -191,10 +191,20 @@
     <string name="assistant_recover_phone_number_account_unavailable_no_push_warning">Push notifications do not seem to be available on your device, but they are mandatory for recovering a phone number account in the mobile app.</string>
 
     <!-- Main navigation items -->
+    <string name="bottom_navigation_team_label">Team</string>
     <string name="bottom_navigation_contacts_label">Contacts</string>
+    <string name="bottom_navigation_dialpad_label">Keypad</string>
     <string name="bottom_navigation_calls_label">Calls</string>
     <string name="bottom_navigation_conversations_label">Conversations</string>
     <string name="bottom_navigation_meetings_label">Meetings</string>
+
+    <!-- Gastecom: pestaña Equipo (BLF) -->
+    <string name="team_list_empty">De momento no hay compañeros configurados…</string>
+    <string name="team_member_state_free">Libre</string>
+    <string name="team_member_state_in_call">En llamada</string>
+    <string name="team_member_state_unknown">Desconocido</string>
+    <string name="content_description_team_member_call">Llamar a %1$s</string>
+    <string name="content_description_team_member_message">Enviar mensaje a %1$s</string>
 
     <!-- Side menu -->
     <string name="drawer_menu_manage_account">Manage the profile</string>
@@ -1035,4 +1045,6 @@
         <item>50e603d333c6049a37bd751375d08f3bd0abebd33facd30bd17b64b89658b421,
             com.google.android.apps.automotive.templates.host</item>
         </string-array>
+    <!-- Seguridad: aviso cuando se rechaza un aprovisionamiento de origen no confiable -->
+    <string name="gastecom_provisioning_rejected">Configuracion rechazada: el origen no es un servidor de Gastecom. Si esperabas configurar tu telefono, avisa al departamento tecnico.</string>
 </resources>

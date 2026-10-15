@@ -34,6 +34,18 @@
             app:enterAnim="@anim/slide_in"
             app:popExitAnim="@anim/slide_out"
             app:launchSingleTop="true" />
+        <action
+            android:id="@+id/action_contactsListFragment_to_teamListFragment"
+            app:destination="@id/teamListFragment"
+            app:launchSingleTop="true"
+            app:popUpTo="@id/contactsListFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_contactsListFragment_to_dialpadListFragment"
+            app:destination="@id/dialpadListFragment"
+            app:launchSingleTop="true"
+            app:popUpTo="@id/contactsListFragment"
+            app:popUpToInclusive="true" />
     </fragment>
 
     <fragment
@@ -71,6 +83,18 @@
             app:enterAnim="@anim/slide_in"
             app:popExitAnim="@anim/slide_out"
             app:launchSingleTop="true" />
+        <action
+            android:id="@+id/action_historyListFragment_to_teamListFragment"
+            app:destination="@id/teamListFragment"
+            app:launchSingleTop="true"
+            app:popUpTo="@id/historyListFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_historyListFragment_to_dialpadListFragment"
+            app:destination="@id/dialpadListFragment"
+            app:launchSingleTop="true"
+            app:popUpTo="@id/historyListFragment"
+            app:popUpToInclusive="true" />
     </fragment>
 
     <fragment
@@ -218,7 +242,18 @@
         android:id="@+id/startCallFragment"
         android:name="org.linphone.ui.main.history.fragment.StartCallFragment"
         android:label="StartCallFragment"
-        tools:layout="@layout/start_call_fragment" />
+        tools:layout="@layout/start_call_fragment">
+
+        <!-- Gastecom 2026-08-03: número que llega desde un enlace tel:/sip:/callto:
+             pulsado en una web o un correo. Se deja PUESTO en el marcador en lugar de
+             llamar automáticamente, que es lo que hacía upstream.
+             Ver MainActivity.handleCallIntent para el porqué. -->
+        <argument
+            android:name="numeroPrefijado"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+    </fragment>
 
     <fragment
         android:id="@+id/newContactFragment"
@@ -289,6 +324,18 @@
             app:launchSingleTop="true"
             app:enterAnim="@anim/slide_in"
             app:popExitAnim="@anim/slide_out" />
+        <action
+            android:id="@+id/action_conversationsListFragment_to_teamListFragment"
+            app:destination="@id/teamListFragment"
+            app:launchSingleTop="true"
+            app:popUpTo="@id/conversationsListFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_conversationsListFragment_to_dialpadListFragment"
+            app:destination="@id/dialpadListFragment"
+            app:launchSingleTop="true"
+            app:popUpTo="@id/conversationsListFragment"
+            app:popUpToInclusive="true" />
     </fragment>
 
     <fragment
@@ -332,6 +379,92 @@
             app:enterAnim="@anim/slide_in"
             app:popExitAnim="@anim/slide_out"
             app:launchSingleTop="true" />
+        <action
+            android:id="@+id/action_meetingsListFragment_to_teamListFragment"
+            app:destination="@id/teamListFragment"
+            app:launchSingleTop="true"
+            app:popUpTo="@id/meetingsListFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_meetingsListFragment_to_dialpadListFragment"
+            app:destination="@id/dialpadListFragment"
+            app:launchSingleTop="true"
+            app:popUpTo="@id/meetingsListFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/teamListFragment"
+        android:name="org.linphone.ui.main.team.fragment.TeamListFragment"
+        android:label="TeamListFragment"
+        tools:layout="@layout/team_list_fragment">
+        <action
+            android:id="@+id/action_teamListFragment_to_historyListFragment"
+            app:destination="@id/historyListFragment"
+            app:launchSingleTop="true"
+            app:popUpTo="@id/teamListFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_teamListFragment_to_contactsListFragment"
+            app:destination="@id/contactsListFragment"
+            app:launchSingleTop="true"
+            app:popUpTo="@id/teamListFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_teamListFragment_to_conversationsListFragment"
+            app:destination="@id/conversationsListFragment"
+            app:launchSingleTop="true"
+            app:popUpTo="@id/teamListFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_teamListFragment_to_meetingsListFragment"
+            app:destination="@id/meetingsListFragment"
+            app:launchSingleTop="true"
+            app:popUpTo="@id/teamListFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_teamListFragment_to_dialpadListFragment"
+            app:destination="@id/dialpadListFragment"
+            app:launchSingleTop="true"
+            app:popUpTo="@id/teamListFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/dialpadListFragment"
+        android:name="org.linphone.ui.main.dialpad.fragment.DialpadListFragment"
+        android:label="DialpadListFragment"
+        tools:layout="@layout/dialpad_list_fragment">
+        <action
+            android:id="@+id/action_dialpadListFragment_to_historyListFragment"
+            app:destination="@id/historyListFragment"
+            app:launchSingleTop="true"
+            app:popUpTo="@id/dialpadListFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_dialpadListFragment_to_contactsListFragment"
+            app:destination="@id/contactsListFragment"
+            app:launchSingleTop="true"
+            app:popUpTo="@id/dialpadListFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_dialpadListFragment_to_conversationsListFragment"
+            app:destination="@id/conversationsListFragment"
+            app:launchSingleTop="true"
+            app:popUpTo="@id/dialpadListFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_dialpadListFragment_to_meetingsListFragment"
+            app:destination="@id/meetingsListFragment"
+            app:launchSingleTop="true"
+            app:popUpTo="@id/dialpadListFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_dialpadListFragment_to_teamListFragment"
+            app:destination="@id/teamListFragment"
+            app:launchSingleTop="true"
+            app:popUpTo="@id/dialpadListFragment"
+            app:popUpToInclusive="true" />
     </fragment>
 
     <fragment

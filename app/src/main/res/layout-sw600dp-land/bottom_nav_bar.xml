@@ -41,6 +41,28 @@
 
         <androidx.appcompat.widget.AppCompatTextView
             style="@style/bottom_nav_bar_label_style"
+            android:id="@+id/team"
+            android:onClick="@{() -> viewModel.navigateToTeam()}"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:paddingTop="5dp"
+            android:paddingBottom="5dp"
+            android:layout_marginTop="32dp"
+            android:textColor="?attr/color_on_main"
+            android:drawableTop="@drawable/users_three"
+            android:drawablePadding="10dp"
+            android:drawableTint="?attr/color_on_main"
+            android:background="@drawable/squircle_transparent_button_background_2"
+            android:text="@string/bottom_navigation_team_label"
+            android:visibility="@{viewModel.hideTeam ? View.GONE : View.VISIBLE}"
+            textFont="@{viewModel.teamSelected ? NotoSansFont.NotoSansBold : NotoSansFont.NotoSansRegular}"
+            app:layout_constraintBottom_toTopOf="@id/contacts"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/avatar" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/bottom_nav_bar_label_style"
             android:id="@+id/contacts"
             android:onClick="@{() -> viewModel.navigateToContacts()}"
             android:layout_width="0dp"
@@ -55,10 +77,32 @@
             android:background="@drawable/squircle_transparent_button_background_2"
             android:text="@string/bottom_navigation_contacts_label"
             textFont="@{viewModel.contactsSelected ? NotoSansFont.NotoSansBold : NotoSansFont.NotoSansRegular}"
+            app:layout_constraintBottom_toTopOf="@id/dialpad"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/team" />
+
+        <!-- Gastecom: pestaña "Teclado" fija, igual que en el 3CX de referencia. -->
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/bottom_nav_bar_label_style"
+            android:id="@+id/dialpad"
+            android:onClick="@{() -> viewModel.navigateToDialpad()}"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:paddingTop="5dp"
+            android:paddingBottom="5dp"
+            android:layout_marginTop="32dp"
+            android:textColor="?attr/color_on_main"
+            android:drawableTop="@drawable/numpad"
+            android:drawablePadding="10dp"
+            android:drawableTint="?attr/color_on_main"
+            android:background="@drawable/squircle_transparent_button_background_2"
+            android:text="@string/bottom_navigation_dialpad_label"
+            textFont="@{viewModel.dialpadSelected ? NotoSansFont.NotoSansBold : NotoSansFont.NotoSansRegular}"
             app:layout_constraintBottom_toTopOf="@id/calls"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/avatar" />
+            app:layout_constraintTop_toBottomOf="@id/contacts" />
 
         <androidx.appcompat.widget.AppCompatTextView
             style="@style/bottom_nav_bar_label_style"
@@ -79,7 +123,7 @@
             app:layout_constraintBottom_toTopOf="@id/conversations"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/contacts" />
+            app:layout_constraintTop_toBottomOf="@id/dialpad" />
 
         <androidx.appcompat.widget.AppCompatTextView
             style="@style/unread_count_text_style"

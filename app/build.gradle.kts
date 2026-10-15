@@ -124,8 +124,12 @@ android {
         targetSdk = 36
         // Debe superar el 601002 del commit 12fa13aab: Android rechaza instalar un
         // versionCode menor, y la migracion de CoreContext compara contra el guardado.
-        versionCode = 601003 // 6.01.003
-        versionName = "6.1.1"
+        // 601005 / 6.1.3: sin CoreKeepAliveThirdPartyAccountsService ni
+        // FOREGROUND_SERVICE_SPECIAL_USE (ver AndroidManifest.xml) (2026-10-13).
+        // 601004 / 6.1.2: primera version para Play con Equipo/Teclado (2026-10-13).
+        // Play ya tiene 601000 en prueba interna; cada subida debe ser mayor.
+        versionCode = 601005 // 6.01.005
+        versionName = "6.1.3"
 
         manifestPlaceholders["appAuthRedirectScheme"] = packageName
 
@@ -154,6 +158,17 @@ android {
         println("keystore.properties not found, release signing config won't be configured")
     }
 
+    // Se comprueba si lo que se esta construyendo es realmente un release.
+    // Antes, sin keystore, el build solo imprimia un aviso y seguia: producia un
+    // APK de release SIN FIRMAR, y eso no se nota hasta que falla la instalacion
+    // en un terminal. Con 200 equipos en campo, un APK sin firmar distribuido por
+    // error es un problema serio.
+    // Se falla SOLO en release: un clon limpio tiene que poder seguir haciendo
+    // assembleDebug sin el keystore, que es por lo que en su dia se quito el fallo.
+    val construyendoRelease = gradle.startParameter.taskNames.any {
+        it.contains("Release", ignoreCase = true)
+    }
+
     signingConfigs {
         create("release") {
             val keyStorePath = keystoreProperties["storeFile"] as? String
@@ -163,9 +178,20 @@ android {
                 storePassword = keystoreProperties["storePassword"] as String
                 keyAlias = keystoreProperties["keyAlias"] as String
                 keyPassword = keystoreProperties["keyPassword"] as String
+                // Esquemas de firma fijados explicitamente en vez de heredar el
+                // valor por defecto de la version de AGP de turno.
+                enableV1Signing = true
+                enableV2Signing = true
+                enableV3Signing = true
                 println("Signing config release is using keystore [$storeFile]")
+            } else if (construyendoRelease) {
+                throw GradleException(
+                    "No se puede firmar el release: falta el keystore [$keyStorePath]. " +
+                        "Sin el, el APK saldria SIN FIRMAR. Coloca keystore.properties y " +
+                        "el .jks antes de compilar, o usa assembleDebug."
+                )
             } else {
-                println("Keystore [$keyStorePath] doesn't exists!")
+                println("Keystore [$keyStorePath] doesn't exists! (solo afecta a release)")
             }
         }
     }

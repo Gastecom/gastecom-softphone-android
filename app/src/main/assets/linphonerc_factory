@@ -19,6 +19,10 @@ auto_answer_replacing_calls=1
 ping_with_options=0
 use_cpim=1
 media_encryption=srtp
+# Gastecom (2026-10-14): SRTP obligatorio tambien para cuentas que no vengan del
+# QR (el portal ya lo pone en los perfiles SBC). El SBC ofrece RTP/SAVP en todas
+# las rutas: con 0 una negociacion fallida degradaba a audio en claro en silencio.
+media_encryption_mandatory=1
 zrtp_key_agreements_suites=MS_ZRTP_KEY_AGREEMENT_X255,MS_ZRTP_KEY_AGREEMENT_DH3K,MS_ZRTP_KEY_AGREEMENT_K255_MLK512,MS_ZRTP_KEY_AGREEMENT_K255_KYB512
 chat_messages_aggregation_delay=1000
 chat_messages_aggregation=1
@@ -72,5 +76,12 @@ assistant_third_party_sip_account_domain=
 assistant_third_party_sip_account_transport=udp
 assistant_hide_create_account=1
 assistant_disable_qr_code=0
+# Mostrar solo el usuario, sin el dominio, en las pantallas de llamada
+# (entrante, saliente, activa y finalizada) y en el historial: se ve "110"
+# en vez de "sip:110@sbcsoftphone.gastecom.es". Para el usuario el dominio
+# es ruido: siempre es el mismo y no le dice nada.
+# Va en el factory y no en el default porque el factory se reaplica en cada
+# arranque; el default solo la primera vez y se puede quedar desajustado.
+only_display_sip_uri_username=1
 
 ## End of factory rc

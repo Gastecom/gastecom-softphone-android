@@ -105,6 +105,19 @@ class StartCallFragment : GenericAddressPickerFragment() {
         binding.viewModel = viewModel
         observeToastEvents(viewModel)
 
+        // Número llegado desde un enlace tel:/sip:/callto: pulsado fuera de la app.
+        // Se deja escrito en el buscador y es el usuario quien pulsa llamar; antes
+        // se marcaba solo. Ver MainActivity.handleCallIntent.
+        val numeroPrefijado = arguments?.getString("numeroPrefijado")
+        if (!numeroPrefijado.isNullOrEmpty()) {
+            android.util.Log.i(
+                "[Start Call Fragment]",
+                "Numero recibido desde un enlace externo, se deja en el marcador sin llamar"
+            )
+            viewModel.searchFilter.value = numeroPrefijado
+            viewModel.applyFilter(numeroPrefijado)
+        }
+
         binding.setBackClickListener {
             // If back button from UI was clicked, go back even if numpad is opened
             backPressedCallback.isEnabled = false
