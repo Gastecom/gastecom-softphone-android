@@ -3,8 +3,6 @@
         <item name="windowSplashScreenBackground">@color/bc_white</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/linphone_splashscreen</item>
         <item name="postSplashScreenTheme">@style/Theme.Linphone</item>
-        <item name="android:windowSplashScreenBrandingImage">
-            @drawable/linphone_splashscreen_branding
-        </item>
+        <!-- Gastecom 2026-10-15: sin imagen de marca abajo (orden de Izan). -->
     </style>
 </resources>
