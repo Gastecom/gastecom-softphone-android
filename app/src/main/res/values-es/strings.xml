@@ -893,4 +893,5 @@
     <string name="content_description_cancel_files_or_text_pending_sharing">Pulsa para cancelar los archivos o el texto pendientes de compartir</string>
     <string name="content_description_close_drawer_menu">Cierra el menú</string>
     <string name="gastecom_provisioning_rejected">Configuración rechazada: el origen no es un servidor de Gastecom. Si esperabas configurar tu teléfono, avisa al departamento técnico.</string>
+    <string name="gastecom_emergency_call_redirected">Las llamadas a emergencias (%1$s) no están disponibles en el softphone. Se abre el marcador del teléfono para llamar por la línea móvil.</string>
 </resources>

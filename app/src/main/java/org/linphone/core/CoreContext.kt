@@ -924,6 +924,33 @@ class CoreContext
         forceZRTP: Boolean = false,
         localAddress: Address? = null
     ) {
+        // Gastecom (2026-10-15): emergencias nunca por el softphone (CNMC). Se
+        // abre el marcador del telefono con el numero puesto para llamar por la
+        // linea movil. Aqui pasan TODAS las llamadas salientes (marcador,
+        // historial, contactos, Equipo, enlaces tel:).
+        val emergency = org.linphone.utils.EmergencyNumbers.match(address)
+        if (emergency != null) {
+            Log.w("$TAG Llamada a emergencias [$emergency]: no se cursa por SIP, se abre el marcador del telefono")
+            postOnMainThread {
+                android.widget.Toast.makeText(
+                    context,
+                    context.getString(org.linphone.R.string.gastecom_emergency_call_redirected, emergency),
+                    android.widget.Toast.LENGTH_LONG
+                ).show()
+                try {
+                    val intent = android.content.Intent(
+                        android.content.Intent.ACTION_DIAL,
+                        android.net.Uri.parse("tel:$emergency")
+                    )
+                    intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                    context.startActivity(intent)
+                } catch (e: Exception) {
+                    Log.e("$TAG No se pudo abrir el marcador del telefono: $e")
+                }
+            }
+            return
+        }
+
         if (!core.isNetworkReachable) {
             Log.e("$TAG Network unreachable, abort outgoing call")
             return

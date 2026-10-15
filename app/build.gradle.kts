@@ -124,12 +124,13 @@ android {
         targetSdk = 36
         // Debe superar el 601002 del commit 12fa13aab: Android rechaza instalar un
         // versionCode menor, y la migracion de CoreContext compara contra el guardado.
+        // 601006 / 6.1.4: correcciones de seguridad (2026-10-15).
         // 601005 / 6.1.3: sin CoreKeepAliveThirdPartyAccountsService ni
         // FOREGROUND_SERVICE_SPECIAL_USE (ver AndroidManifest.xml) (2026-10-13).
         // 601004 / 6.1.2: primera version para Play con Equipo/Teclado (2026-10-13).
         // Play ya tiene 601000 en prueba interna; cada subida debe ser mayor.
-        versionCode = 601005 // 6.01.005
-        versionName = "6.1.3"
+        versionCode = 601006 // 6.01.006
+        versionName = "6.1.4"
 
         manifestPlaceholders["appAuthRedirectScheme"] = packageName
 
