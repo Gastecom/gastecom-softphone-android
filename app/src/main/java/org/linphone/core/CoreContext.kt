@@ -942,6 +942,24 @@ class CoreContext
                         android.content.Intent.ACTION_DIAL,
                         android.net.Uri.parse("tel:$emergency")
                     )
+                    // Esta app tambien declara DIAL tel: en el manifiesto: sin fijar
+                    // el paquete, Android podria devolver el numero a nuestro propio
+                    // marcador VoIP (que lo volveria a bloquear). Se dirige al
+                    // marcador predeterminado del sistema o, si no, a otro que no
+                    // sea el nuestro.
+                    val telecom = context.getSystemService(android.telecom.TelecomManager::class.java)
+                    val ownPackage = context.packageName
+                    var target = telecom?.defaultDialerPackage?.takeIf { it != ownPackage }
+                    if (target == null) {
+                        target = context.packageManager.queryIntentActivities(intent, 0)
+                            .map { it.activityInfo.packageName }
+                            .firstOrNull { it != ownPackage }
+                    }
+                    if (target != null) {
+                        intent.setPackage(target)
+                    } else {
+                        Log.w("$TAG No se encontro otro marcador; se deja elegir al sistema")
+                    }
                     intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
                     context.startActivity(intent)
                 } catch (e: Exception) {
