@@ -89,7 +89,16 @@ class TelecomManager
         Log.i("$TAG Call to [${call.remoteAddress.asStringUriOnly()}] created in state [${call.state}]")
 
         val address = call.callLog.remoteAddress
-        val uri = address.asStringUriOnly().toUri()
+        // Gastecom (2026-10-16): igual que en iOS (Recientes del iPhone), al
+        // sistema se le pasa solo el numero ("tel:999") y no la URI SIP completa
+        // ("sip:999@sbcsoftphone.gastecom.es"). Es lo que muestran el coche por
+        // Bluetooth/Android Auto, el reloj o la pantalla de llamada del sistema.
+        val username = address.username.orEmpty()
+        val uri = if (username.matches(Regex("^\\+?[0-9]+$"))) {
+            "tel:$username".toUri()
+        } else {
+            address.asStringUriOnly().toUri()
+        }
 
         val direction = if (call.dir == Call.Dir.Outgoing) {
             CallAttributesCompat.DIRECTION_OUTGOING
