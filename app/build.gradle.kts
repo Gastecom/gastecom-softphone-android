@@ -136,8 +136,8 @@ android {
         // FOREGROUND_SERVICE_SPECIAL_USE (ver AndroidManifest.xml) (2026-10-13).
         // 601004 / 6.1.2: primera version para Play con Equipo/Teclado (2026-10-13).
         // Play ya tiene 601000 en prueba interna; cada subida debe ser mayor.
-        versionCode = 601006 // 6.01.006
-        versionName = "6.1.4"
+        versionCode = 601007 // 6.01.007
+        versionName = "6.1.5"
 
         manifestPlaceholders["appAuthRedirectScheme"] = packageName
 

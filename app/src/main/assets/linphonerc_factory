@@ -55,6 +55,11 @@ notify_each_friend_individually_when_presence_received=0
 store_friends=0
 
 [app]
+# Gastecom (2026-10-22): dominio de la pantalla de inicio de sesion principal.
+# Upstream usa sip.linphone.org: el revisor de Google Play escribio usuario y
+# contrasena del SBC ahi y la app intento entrar en el servidor de Linphone
+# (rechazo 601006 "Login credentials are incorrect").
+default_domain=sbcsoftphone.gastecom.es
 record_aware=1
 read_and_agree_terms_and_privacy=1
 first_6.0_launch=0
