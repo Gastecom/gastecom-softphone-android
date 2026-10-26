@@ -76,6 +76,17 @@ class CurrentCallViewModel
         private const val TAG = "[Current Call ViewModel]"
         private const val VU_METER_MIN = -20f
         private const val VU_METER_MAX = 4
+
+        // Gastecom: el boton Grabar no graba en el movil, pide a la centralita
+        // (IvozProvider / CommsMundi) que grabe con el codigo *2 por DTMF; la
+        // misma tecla otra vez la para. La app no sabe el estado real de la
+        // centralita: se recuerda por Call-ID solo para pintar el indicador.
+        private const val PBX_RECORD_DTMF = "*2"
+        private val pbxRecordingCallIds = mutableSetOf<String>()
+
+        private fun isPbxRecording(call: Call): Boolean {
+            return call.callLog.callId in pbxRecordingCallIds
+        }
     }
 
     val contact = MutableLiveData<ContactAvatarModel>()
@@ -327,6 +338,7 @@ class CurrentCallViewModel
                 isVideoEnabled.postValue(call.params.isVideoEnabled)
                 updateVideoDirection(call.params.videoDirection)
             } else if (LinphoneUtils.isCallEnding(call.state)) {
+                pbxRecordingCallIds.remove(call.callLog.callId)
                 videoUpdateInProgress.postValue(false)
                 // If current call is being terminated but there is at least one other call, switch
                 val core = call.core
@@ -856,14 +868,16 @@ class CurrentCallViewModel
     fun toggleRecording() {
         coreContext.postOnCoreThread {
             if (::currentCall.isInitialized) {
-                val recording = if (currentCall.params.isRecording) {
-                    Log.i("$TAG Stopping call recording")
-                    currentCall.stopRecording()
-                    false
+                val callId = currentCall.callLog.callId.orEmpty()
+                val recording = callId !in pbxRecordingCallIds
+                Log.i(
+                    "$TAG Sending [$PBX_RECORD_DTMF] to the PBX to ${if (recording) "start" else "stop"} call recording"
+                )
+                currentCall.sendDtmfs(PBX_RECORD_DTMF)
+                if (recording) {
+                    pbxRecordingCallIds.add(callId)
                 } else {
-                    Log.i("$TAG Starting call recording")
-                    currentCall.startRecording()
-                    true
+                    pbxRecordingCallIds.remove(callId)
                 }
 
                 isRecording.postValue(recording)
@@ -1216,7 +1230,7 @@ class CurrentCallViewModel
         contact.postValue(model)
         displayedName.postValue(model.friend.name)
 
-        val recording = call.params.isRecording
+        val recording = call.params.isRecording || isPbxRecording(call)
         isRecording.postValue(recording)
         if (recording) {
             showRecordingToast()
