@@ -1210,7 +1210,9 @@ class CoreContext
         Log.i("$TAG Device name for user-agent is [$deviceName]")
 
         val appName = context.getString(org.linphone.R.string.app_name)
-        val androidVersion = BuildConfig.VERSION_NAME
+        // Gastecom (2026-10-29): version-build (p. ej. 6.1.6-601008) para que el Monitor del
+        // portal sepa que build lleva cada movil; antes solo iba la version.
+        val androidVersion = "${BuildConfig.VERSION_NAME}-${BuildConfig.VERSION_CODE}"
         val userAgent = "${appName}Android/$androidVersion ($deviceName) LinphoneSDK"
         val sdkVersion = context.getString(R.string.linphone_sdk_version)
         val sdkBranch = context.getString(R.string.linphone_sdk_branch)
