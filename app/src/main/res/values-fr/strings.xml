@@ -133,6 +133,7 @@
     <string name="assistant_account_register_unexpected_error">Un erreur inattendue est survenue, merci de réessayer plus tard</string>
     <string name="assistant_account_login_forbidden_error">Mauvais nom d\'utilisateur ou mot de passe</string>
     <string name="assistant_account_login_error">Erreur durant la connexion: %s</string>
+    <string name="assistant_account_login_timeout_error">Impossible de joindre le serveur Gastecom. Vérifiez votre connexion internet et réessayez.</string>
     <string name="assistant_permissions_title">Donner les permissions</string>
     <string name="assistant_permissions_grant_all_of_them">OK</string>
     <string name="assistant_permissions_skip_permissions">Plus tard</string>

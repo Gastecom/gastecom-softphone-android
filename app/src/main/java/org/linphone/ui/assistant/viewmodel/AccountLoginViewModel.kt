@@ -43,6 +43,9 @@ open class AccountLoginViewModel
     constructor() : GenericViewModel() {
     companion object {
         private const val TAG = "[Account Login ViewModel]"
+
+        // Un REGISTER por TLS con su desafio tarda 1-2 s; 20 s cubre redes moviles lentas.
+        private const val LOGIN_TIMEOUT_MS = 20_000L
     }
 
     val showBackButton = MutableLiveData<Boolean>()
@@ -84,6 +87,13 @@ open class AccountLoginViewModel
     private lateinit var newlyCreatedAuthInfo: AuthInfo
     private lateinit var newlyCreatedAccount: Account
 
+    // Gastecom (2026-10-29): Google Play rechazo la 601007 ("Unresponsive UI elements"): si
+    // el REGISTER no obtiene respuesta (red que no deja salir al 5091, sin cobertura...) la
+    // pantalla se quedaba para siempre en "Operacion en curso". Ahora, a los
+    // LOGIN_TIMEOUT_MS sin Ok ni Failed, se cancela el intento y se explica el motivo.
+    @Volatile
+    private var loginPending = false
+
     private val coreListener = object : CoreListenerStub() {
         @WorkerThread
         override fun onAccountRegistrationStateChanged(
@@ -96,6 +106,7 @@ open class AccountLoginViewModel
                 Log.i("$TAG Newly created account registration state is [$state] ($message)")
 
                 if (state == RegistrationState.Ok) {
+                    loginPending = false
                     registrationInProgress.postValue(false)
                     core.removeListener(this)
 
@@ -103,6 +114,7 @@ open class AccountLoginViewModel
                     core.defaultAccount = newlyCreatedAccount
                     accountLoggedInEvent.postValue(Event(core.accountList.size == 1))
                 } else if (state == RegistrationState.Failed) {
+                    loginPending = false
                     registrationInProgress.postValue(false)
                     core.removeListener(this)
 
@@ -230,12 +242,33 @@ open class AccountLoginViewModel
             newlyCreatedAccount = core.createAccount(accountParams)
 
             registrationInProgress.postValue(true)
+            loginPending = true
             core.addListener(coreListener)
             Log.i(
                 "$TAG Trying to log in account with SIP identity [${identityAddress.asStringUriOnly()}]"
             )
             core.addAccount(newlyCreatedAccount)
+
+            val attempt = newlyCreatedAccount
+            coreContext.postOnCoreThreadDelayed({ c -> cancelIfNoAnswer(c, attempt) }, LOGIN_TIMEOUT_MS)
         }
+    }
+
+    @WorkerThread
+    private fun cancelIfNoAnswer(core: Core, attempt: Account) {
+        // Solo si este mismo intento sigue sin respuesta (ni Ok ni Failed).
+        if (!loginPending || attempt != newlyCreatedAccount) return
+        loginPending = false
+        Log.e(
+            "$TAG No answer to REGISTER after ${LOGIN_TIMEOUT_MS / 1000} s (state [${attempt.state}]), cancelling login"
+        )
+        core.removeListener(coreListener)
+        core.removeAuthInfo(newlyCreatedAuthInfo)
+        core.removeAccount(attempt)
+        registrationInProgress.postValue(false)
+        accountLoginErrorEvent.postValue(
+            Event(AppUtils.getString(R.string.assistant_account_login_timeout_error))
+        )
     }
 
     @UiThread

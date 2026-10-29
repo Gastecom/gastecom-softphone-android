@@ -112,6 +112,7 @@
     <string name="assistant_account_register_unexpected_error">Ustekabeko errore bat gertatu da; saiatu berriro geroago</string>
     <string name="assistant_account_login_forbidden_error">Erabiltzaile izena edo pasahitza oker daude</string>
     <string name="assistant_account_login_error">Ezin izan da saioa hasi: errore kodea %s da</string>
+    <string name="assistant_account_login_timeout_error">Ezin izan da Gastecom-en zerbitzariarekin konektatu. Egiaztatu interneteko konexioa eta saiatu berriro.</string>
     <string name="assistant_permissions_title">Eman baimenak</string>
     <string name="assistant_permissions_grant_all_of_them">Ados</string>
     <string name="assistant_permissions_skip_permissions">Geroago egingo dut</string>
