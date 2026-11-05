@@ -131,6 +131,8 @@ android {
         targetSdk = 36
         // Debe superar el 601002 del commit 12fa13aab: Android rechaza instalar un
         // versionCode menor, y la migracion de CoreContext compara contra el guardado.
+        // 601010 / 6.1.8: la pantalla Login vuelve a tener servidor (reg_proxy), rechazos de
+        // Google Play de la 601007 y 601009 (2026-11-05).
         // 601009 / 6.1.7: limite de 20 s en las pantallas de inicio de sesion (rechazo de
         // Google Play de la 601007 por "Unresponsive UI") y User-Agent version-build (2026-10-29).
         // 601006 / 6.1.4: correcciones de seguridad (2026-10-15).
@@ -138,8 +140,8 @@ android {
         // FOREGROUND_SERVICE_SPECIAL_USE (ver AndroidManifest.xml) (2026-10-13).
         // 601004 / 6.1.2: primera version para Play con Equipo/Teclado (2026-10-13).
         // Play ya tiene 601000 en prueba interna; cada subida debe ser mayor.
-        versionCode = 601009 // 6.01.009
-        versionName = "6.1.7"
+        versionCode = 601010 // 6.01.010
+        versionName = "6.1.8"
 
         manifestPlaceholders["appAuthRedirectScheme"] = packageName
 

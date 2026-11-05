@@ -16,7 +16,10 @@
          a shorter expiry drops the device out of the registrar -->
     <entry name="reg_expires" overwrite="true">86400</entry>
     <entry name="reg_identity" overwrite="true"></entry>
-    <entry name="reg_proxy" overwrite="true"></entry>
+    <!-- Gastecom (2026-11-05): la pantalla "Login" no fija el servidor en su codigo, lo
+         toma de aqui. Vacio (desde 6.1.5) la cuenta se creaba sin servidor y nunca se
+         intentaba conectar: rechazos de Google Play 601007 y 601009. -->
+    <entry name="reg_proxy" overwrite="true">&lt;sip:sbcsoftphone.gastecom.es:5091;transport=tls&gt;</entry>
     <entry name="reg_route" overwrite="true">&lt;sip:sbcsoftphone.gastecom.es:5091;transport=tls;lr&gt;</entry>
     <entry name="reg_sendregister" overwrite="true">1</entry>
     <entry name="nat_policy_ref" overwrite="true"></entry>
