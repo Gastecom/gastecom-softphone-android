@@ -80,10 +80,13 @@
         android:largeHeap="true"
         tools:targetApi="35">
 
-        <!-- Required for chat message & call notifications to be displayed in Android auto -->
+        <!-- Gastecom 6.1.9 (601011, 2026-11-30): Android Auto QUITADO. Esta meta-data hacia que
+             Google Play revisara la app como app de llamadas para Android Auto y exigiera dos
+             cuentas de prueba y las directrices de calidad de coche (rechazo de la 601010). El
+             softphone no se usa en el coche. Para reactivarlo, restaurar este bloque:
         <meta-data
             android:name="com.google.android.gms.car.application"
-            android:resource="@xml/automotive_app_desc"/>
+            android:resource="@xml/automotive_app_desc"/> -->
 
         <!--<meta-data
             android:name="androidx.car.app.minCarApiLevel"

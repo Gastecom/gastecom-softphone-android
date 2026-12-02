@@ -131,6 +131,8 @@ android {
         targetSdk = 36
         // Debe superar el 601002 del commit 12fa13aab: Android rechaza instalar un
         // versionCode menor, y la migracion de CoreContext compara contra el guardado.
+        // 601011 / 6.1.9: sin Android Auto (meta-data car.application fuera del manifiesto):
+        // Google Play rechazo la 601010 exigiendo 2 cuentas por ser app de llamadas de Auto (2026-11-30).
         // 601010 / 6.1.8: la pantalla Login vuelve a tener servidor (reg_proxy), rechazos de
         // Google Play de la 601007 y 601009 (2026-11-05).
         // 601009 / 6.1.7: limite de 20 s en las pantallas de inicio de sesion (rechazo de
@@ -140,8 +142,8 @@ android {
         // FOREGROUND_SERVICE_SPECIAL_USE (ver AndroidManifest.xml) (2026-10-13).
         // 601004 / 6.1.2: primera version para Play con Equipo/Teclado (2026-10-13).
         // Play ya tiene 601000 en prueba interna; cada subida debe ser mayor.
-        versionCode = 601010 // 6.01.010
-        versionName = "6.1.8"
+        versionCode = 601011 // 6.01.011
+        versionName = "6.1.9"
 
         manifestPlaceholders["appAuthRedirectScheme"] = packageName
 
